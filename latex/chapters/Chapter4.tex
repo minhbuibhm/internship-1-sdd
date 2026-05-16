@@ -1,0 +1,79 @@
+\chapter{Kết luận và hướng phát triển} \label{chap:conclusion}
+
+\section{Tổng kết Thực tập 1 và giới hạn của pilot benchmark}
+
+Báo cáo Thực tập 1 được xem như bước khởi đầu của một mục tiêu dài hơn: xây dựng một bản đồ tương đối toàn diện cho Speech Deepfake Detection (SDD), cả về dữ liệu lẫn kiến trúc. Trong phạm vi hiện tại, báo cáo đã thực hiện ba khối công việc chính: (i) hệ thống hoá literature theo bài toán, dataset, kiến trúc và metric; (ii) xây dựng pipeline đánh giá thống nhất cho nhiều dataset; và (iii) tái lập benchmark chính với năm mô hình đại diện (LFCC+LCNN, AASIST, AASIST-L, XLS-R+AASIST, XLS-R+Nes2Net) trên bốn dataset (ASVspoof 2019 LA, ASVspoof 2021 DF, ASVspoof 5 Track 1 và In-the-Wild). AASIST3 được khảo sát ở mức checkpoint công khai nhưng không đưa vào phân tích chính vì model card Hugging Face cho biết checkpoint hiện tại đã deprecated và không phải weights dùng trong kết quả paper, như đã nêu ở Phần \ref{sec:experiment-setup} \cite{aasist3_hf}.
+
+Các kết quả reproduce trong Chương \ref{chap:experiment} có giá trị như một \textbf{pilot benchmark}. Chúng cho thấy pipeline hiện tại đã đủ để chạy nhiều checkpoint, lưu score thống nhất, tính EER cross-dataset và thực hiện error analysis theo metadata của ASVspoof 5. Đồng thời, các kết quả này tạo ra một số bài học ban đầu:
+
+\begin{itemize}
+    \item \textbf{Thứ hạng mô hình không ổn định giữa các dataset.} XLS-R+Nes2Net dẫn đầu trên ASV19 LA, ASV21 DF và In-the-Wild, nhưng trên ASV5 lại kém XLS-R+AASIST; riêng ASV21 DF, hai mô hình XLS-R có gap gần nhau hơn nhiều so với ASV5. Điều này cho thấy một benchmark đơn lẻ không đủ để đánh giá robustness.
+    \item \textbf{SSL front-end hiệu quả nhưng không đủ.} Hai mô hình XLS-R nhìn chung tốt hơn nhóm không dùng SSL front-end trên các dataset khó, nhưng vẫn có EER cao trên ASV5. Sự khác biệt giữa XLS-R+AASIST và XLS-R+Nes2Net cũng cho thấy back-end, checkpoint và recipe đánh giá vẫn quan trọng.
+    \item \textbf{ASVspoof 5 cho thấy dạng lỗi theo codec/encoding.} Với hai mô hình XLS-R, subset \texttt{nocodec} có EER thấp hơn nhiều so với C04/C07, gợi ý rằng codec robustness là một trục đánh giá cần được tách riêng.
+    \item \textbf{Failure overlap và score correlation gợi ý khả năng fusion}, nhưng đây mới là bằng chứng gián tiếp; cần thí nghiệm calibration/fusion riêng trước khi kết luận.
+\end{itemize}
+
+Tuy vậy, pilot benchmark hiện tại chưa đủ rộng để kết luận kiến trúc nào là tốt nhất cho SDD nói chung, cũng chưa đủ để chọn ra một proposal cải thiện cụ thể. Phạm vi hiện tại mới gồm năm mô hình chính, bốn dataset, chủ yếu dùng pretrained checkpoint theo chế độ out-of-the-box, và chưa bao phủ đầy đủ các kịch bản như multilingual deepfake, replay/physical channel, partial spoof, adversarial setting, neural codec generation hoặc SASV. Vì vậy, kết quả Chương \ref{chap:experiment} nên được đọc như \textbf{các tín hiệu để định hướng câu hỏi nghiên cứu tiếp theo}, không phải cơ sở cuối cùng để chọn một hướng cải tiến duy nhất.
+
+\section{Xây bản đồ dữ liệu và kiến trúc cho SDD}
+
+Hướng phát triển quan trọng nhất sau Thực tập 1 là mở rộng từ pilot benchmark sang một \textbf{benchmark map} có cấu trúc. Mục tiêu không phải chỉ chạy thêm nhiều dataset hoặc nhiều model một cách rời rạc, mà là xây dựng một ma trận đánh giá đủ đại diện cho các trục chính của bài toán SDD: loại tấn công, điều kiện thu/phát, ngôn ngữ, codec, mức độ chỉnh sửa và lựa chọn kiến trúc.
+
+\textbf{Bản đồ dữ liệu.} Các dataset tiếp theo nên được chọn theo vai trò của chúng trong landscape thay vì theo mức độ phổ biến đơn thuần. Một bản đồ dữ liệu hợp lý cần bao phủ các nhóm sau:
+
+\begin{itemize}
+    \item \textbf{Clean LA / TTS / VC benchmarks:} ASVspoof 2019 LA, WaveFake \cite{wavefake}, FoR \cite{for_dataset} hoặc các dataset lịch sử tương tự. Nhóm này giúp kiểm tra hiệu năng trong điều kiện kiểm soát và tạo baseline so sánh với literature.
+    \item \textbf{Codec, transmission và neural codec generation:} ASVspoof 2021 DF, ASVspoof 5, CodecFake/CodecFake+ \cite{codecfake,codecfakeplus}. Nhóm này kiểm tra liệu detector có còn ổn định khi audio bị encode/transcode hoặc được sinh qua neural codec pipeline.
+    \item \textbf{In-the-wild / social media:} In-the-Wild và các dataset thu thập từ nguồn công khai. Nhóm này phản ánh domain shift thực tế: codec không đồng nhất, label có thể nhiễu, speaker distribution khác và attack metadata thường thiếu.
+    \item \textbf{Multilingual speech deepfake:} MLAAD, SpeechFake hoặc các benchmark đa ngôn ngữ khác \cite{mlaad,speechfake}. Nhóm này cần thiết để tránh kết luận dựa trên English-centric data.
+    \item \textbf{Replay / physical channel:} ASVspoof PA, EchoFake và các dataset có yếu tố thiết bị/phòng/microphone \cite{echofake}. Nhóm này kiểm tra tương tác giữa spoofing và channel vật lý.
+    \item \textbf{Partial spoof, adversarial và SASV:} PartialSpoof, ADD-style tasks, ASVspoof 5 Track 2 hoặc các adversarial track \cite{partialspoof,add2022,add2023,asvspoof5_eval}. Nhóm này mở rộng khỏi binary utterance-level CM sang localization, speaker verification-aware evaluation và robustness dưới tấn công có chủ đích.
+\end{itemize}
+
+\textbf{Bản đồ kiến trúc.} Song song với dữ liệu, cần mở rộng tập mô hình theo các quyết định thiết kế chính:
+
+\begin{itemize}
+    \item \textbf{Hand-crafted spectral front-end:} LFCC/CQCC/MFCC + LCNN, ResNet hoặc TDNN. Đây là nhóm baseline nhẹ, hữu ích để đo mức độ phụ thuộc vào spectral artifacts.
+    \item \textbf{Raw waveform compact models:} RawNet2, AASIST, AASIST-L và các biến thể end-to-end nhỏ \cite{rawnet2,aasist}. Nhóm này đại diện cho hướng học trực tiếp từ waveform nhưng không dựa vào SSL pretraining lớn.
+    \item \textbf{SSL/foundation front-end + anti-spoofing back-end:} wav2vec2, XLS-R, WavLM, HuBERT \cite{wav2vec2,xlsr,wavlm,hubert} hoặc Whisper-style encoder \cite{whisper_aasist} kết hợp với AASIST, MFA, Nes2Net hoặc pooling/MLP. Nhóm này hiện là hướng mạnh nhưng chi phí cao và phụ thuộc checkpoint/recipe.
+    \item \textbf{Back-end hiện đại:} Nes2Net-LA \cite{multiapi_spoof}, XLSR-Mamba \cite{xlsr_mamba}, Conformer/Transformer variants, state-space models hoặc local-attention designs. Nhóm này giúp tách vai trò của representation và temporal/back-end modeling.
+    \item \textbf{System-level methods:} score fusion, calibration, ensemble, data augmentation và domain adaptation. Đây là tầng thiết kế cần thiết nếu mục tiêu cuối là hệ thống robust, không chỉ một backbone đơn lẻ.
+\end{itemize}
+
+Kết quả mong muốn của giai đoạn này là một ma trận model $\times$ dataset đủ rộng để trả lời các câu hỏi: mô hình nào ổn định trên nhiều threat model, nhóm kiến trúc nào nhạy với codec hoặc language shift, checkpoint nào reproducible, và trục dữ liệu nào đang là điểm mù của các detector hiện tại.
+
+\section{Protocol đánh giá và tiêu chí lựa chọn baseline}
+
+Để bản đồ trên có giá trị khoa học, phần mở rộng cần đi kèm một protocol đánh giá nhất quán. Trước hết, mọi dataset nên được đưa về cùng quy ước score và label: score cao hơn nghĩa là bonafide hơn, label \texttt{bonafide = 1}, \texttt{spoof = 0}, và EER được tính cùng một cách. Với các dataset có metadata, báo cáo không chỉ EER tổng mà còn grouped EER theo attack, codec, language, speaker, channel hoặc manipulation type nếu thông tin này tồn tại.
+
+Về lưu trữ kết quả, pipeline nên tiếp tục dùng format thống nhất như \texttt{results.pkl}, nhưng cần mở rộng metadata để phục vụ reproducibility: tên dataset/split, số utterance, checksum hoặc version nếu có, mode tính EER, model identifier, checkpoint source, ngày chạy và ghi chú về training data nếu biết. Trường hợp AASIST3 trong báo cáo này cho thấy cần tách rõ \textbf{paper architecture} và \textbf{public checkpoint behavior}: một checkpoint public bị deprecated hoặc không trùng paper weights không nên được dùng để kết luận về năng lực của kiến trúc.
+
+Khi bản đồ đủ rộng hơn, baseline cho Thực tập 2 hoặc Luận văn nên được chọn theo nhiều tiêu chí cùng lúc:
+
+\begin{itemize}
+    \item \textbf{Hiệu năng tổng thể:} EER trung bình tốt trên nhiều dataset, không chỉ một benchmark sạch.
+    \item \textbf{Độ ổn định:} không suy giảm quá mạnh trên các nhóm dữ liệu như codec, in-the-wild, multilingual hoặc replay.
+    \item \textbf{Tính khả lập:} checkpoint rõ nguồn, không deprecated, có thể chạy lại bằng pipeline thống nhất.
+    \item \textbf{Chi phí tính toán:} phù hợp với tài nguyên thực nghiệm hiện có, đặc biệt nếu cần fine-tune hoặc ablation.
+    \item \textbf{Failure mode rõ:} có đủ metadata/error analysis để hiểu mô hình sai ở đâu và vì sao.
+\end{itemize}
+
+Theo pilot benchmark hiện tại, XLS-R+Nes2Net và XLS-R+AASIST là hai baseline ứng viên đáng theo dõi vì chúng có hiệu năng tốt hơn phần lớn mô hình còn lại trên các dataset khó. Tuy nhiên, chưa nên chọn ra một backbone cuối cùng chỉ dựa trên bốn dataset hiện tại. Việc chọn baseline nên diễn ra sau khi benchmark map được mở rộng và sau khi các checkpoint mới được kiểm tra tính reproducible.
+
+\section{Hướng cải thiện ở mức ý niệm và kế hoạch tiếp theo}
+
+Dựa trên pilot benchmark hiện tại, có thể đề xuất một số hướng cải thiện ở mức ý niệm, nhưng các hướng này cần được xem là \textbf{hướng ứng viên} để kiểm chứng sau khi bản đồ dữ liệu/kiến trúc rộng hơn. Không nên coi chúng là kết luận cuối cùng của Thực tập 1.
+
+\begin{itemize}
+    \item \textbf{Codec-aware training và consistency regularization.} Kết quả ASV5 cho thấy C04/C07 làm EER của nhóm XLS-R tăng mạnh, vì vậy codec-aware augmentation hoặc score-level codec consistency là một hướng đáng thử. Tuy nhiên, hướng này cần được kiểm chứng trên nhiều codec/dataset hơn, đặc biệt với held-out codec hoặc CodecFake-style data, trước khi kết luận là giải pháp chính.
+    \item \textbf{Attack-aware hard mining.} Phân tích confident FP cho thấy A28 là FP bottleneck rõ nhất của hai mô hình XLS-R, còn A17/A26 là nhóm attack khó của họ AASIST. Do đó, ngoài codec-aware augmentation, training/curriculum nên có cơ chế mining các attack ID khó như A28 và A17 để tránh tối ưu quá mức cho tag attack thô hoặc codec condition.
+    \item \textbf{Score-level fusion và calibration.} Failure overlap/correlation giữa các họ mô hình không hoàn toàn trùng nhau, gợi ý fusion có thể hữu ích. Nhưng fusion chỉ có ý nghĩa nếu đi kèm calibration nghiêm túc trên dev split và đánh giá cả EER lẫn calibration metrics.
+    \item \textbf{Front-end/back-end ablation.} Kết quả Chương \ref{chap:experiment} cho thấy SSL front-end mạnh không tự đảm bảo robustness. Một hướng cần làm là giữ cùng front-end nhưng thay back-end, hoặc giữ back-end nhưng thay front-end, để tách đóng góp của representation, temporal modeling và checkpoint recipe.
+    \item \textbf{Cross-domain và multilingual adaptation.} Nếu mở rộng sang MLAAD/SpeechFake/In-the-Wild-like data, cần kiểm tra liệu detector học dấu hiệu phụ thuộc tiếng Anh hoặc dataset source hay học được dấu hiệu spoof tổng quát.
+    \item \textbf{Replay, partial spoof, adversarial và SASV.} Các trục này mở rộng khỏi binary utterance-level SDD hiện tại, nhưng cần thiết để tiến gần deployment thực tế hơn.
+    \item \textbf{Phân tích định tính lỗi.} Các confident errors như trong \texttt{hard\_errors.csv} nên được nghe và soi spectrogram để hiểu dấu hiệu âm học nào bị bỏ sót; phần này bổ sung cho EER và grouped metrics.
+\end{itemize}
+
+Kế hoạch tiếp theo có thể chia thành hai giai đoạn. Trong \textbf{Thực tập 2}, trọng tâm nên là mở rộng benchmark map: hoàn thiện parser/metadata cho nhiều dataset hơn, thêm các mô hình hiện đại có checkpoint reproducible, chạy lại pipeline thống nhất, xây bảng so sánh theo các trục dữ liệu/kiến trúc và chọn baseline cuối cùng dựa trên bản đồ đã mở rộng. Sau đó, trong \textbf{Luận văn}, hiện thực một hướng cải thiện cụ thể trên baseline đã chọn, tối ưu training/inference recipe và đánh giá bằng ablation study đầy đủ. Theo cách này, đề xuất cải tiến cuối cùng sẽ xuất phát từ một bức tranh thực nghiệm đủ rộng, còn phần Luận văn tập trung vào hiện thực và kiểm chứng cải tiến.
+
+Tóm lại, đóng góp chính của Thực tập 1 không nằm ở việc chọn một phương pháp mới, mà ở việc đặt nền móng cho một bản đồ SDD có hệ thống: pipeline reproduce, benchmark ban đầu, các dạng lỗi sơ bộ và tiêu chí mở rộng. Đây là bước cần thiết để Thực tập 2 có thể chọn baseline trên cơ sở rộng hơn, trước khi Luận văn phát triển một cải tiến kiến trúc hoặc training recipe có cơ sở vững hơn.

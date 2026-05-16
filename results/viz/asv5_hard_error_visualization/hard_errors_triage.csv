@@ -1,0 +1,301 @@
+utt_id,model,label,speaker,attack,attack_tag,codec,condition,score,confidence,error_type,codec_description
+E_0008949556,AASIST,1,E_3172,bonafide,bonafide,C10,bonafide,1.9812471663271936e-09,0.9999999980187528,false_negative,Speex 8 kHz
+E_0005576298,AASIST,1,E_0197,bonafide,bonafide,C09,bonafide,6.451289280562378e-09,0.9999999935487107,false_negative,AMR 8 kHz
+E_0008542417,AASIST,1,E_4342,bonafide,bonafide,C10,bonafide,8.361671355316957e-09,0.9999999916383286,false_negative,Speex 8 kHz
+E_0004344092,AASIST,1,E_3860,bonafide,bonafide,C10,bonafide,8.912249604975386e-09,0.9999999910877504,false_negative,Speex 8 kHz
+E_0007334666,AASIST,1,E_3860,bonafide,bonafide,C09,bonafide,9.437122194810854e-09,0.9999999905628778,false_negative,AMR 8 kHz
+E_0001505277,AASIST,1,E_0986,bonafide,bonafide,C10,bonafide,9.635741982094714e-09,0.999999990364258,false_negative,Speex 8 kHz
+E_0008739740,AASIST,1,E_2241,bonafide,bonafide,C10,bonafide,9.814009160891146e-09,0.9999999901859908,false_negative,Speex 8 kHz
+E_0009449472,AASIST,1,E_4556,bonafide,bonafide,C10,bonafide,1.1343093575533203e-08,0.9999999886569064,false_negative,Speex 8 kHz
+E_0001655078,AASIST,1,E_0219,bonafide,bonafide,C09,bonafide,1.2444367314401461e-08,0.9999999875556327,false_negative,AMR 8 kHz
+E_0005226230,AASIST,1,E_0197,bonafide,bonafide,C10,bonafide,1.3236075346867437e-08,0.9999999867639247,false_negative,Speex 8 kHz
+E_0003089302,AASIST,1,E_3262,bonafide,bonafide,nocodec,bonafide,1.4670740178246433e-08,0.9999999853292598,false_negative,C00 / no encoding-compression
+E_0002678123,AASIST,1,E_3172,bonafide,bonafide,nocodec,bonafide,1.5072885162226157e-08,0.9999999849271148,false_negative,C00 / no encoding-compression
+E_0005770530,AASIST,1,E_3330,bonafide,bonafide,C08,bonafide,1.5574267209217396e-08,0.9999999844257328,false_negative,Opus 8 kHz
+E_0006223082,AASIST,1,E_2779,bonafide,bonafide,C09,bonafide,1.607640243150854e-08,0.9999999839235976,false_negative,AMR 8 kHz
+E_0004222819,AASIST,1,E_3172,bonafide,bonafide,C06,bonafide,1.6614459141806037e-08,0.9999999833855409,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0009659475,AASIST,1,E_0219,bonafide,bonafide,C09,bonafide,1.8248980993007535e-08,0.999999981751019,false_negative,AMR 8 kHz
+E_0007434155,AASIST,1,E_3327,bonafide,bonafide,C09,bonafide,2.534664034214984e-08,0.9999999746533597,false_negative,AMR 8 kHz
+E_0009280391,AASIST,1,E_0728,bonafide,bonafide,C09,bonafide,2.5761902833210115e-08,0.9999999742380972,false_negative,AMR 8 kHz
+E_0001871507,AASIST,1,E_0219,bonafide,bonafide,C10,bonafide,2.687790967570436e-08,0.9999999731220903,false_negative,Speex 8 kHz
+E_0008571310,AASIST,1,E_3172,bonafide,bonafide,C11,bonafide,2.8121320383434067e-08,0.9999999718786796,false_negative,Varied calling/PSTN-like pipelines 8 kHz
+E_0001512717,AASIST,1,E_1313,bonafide,bonafide,C02,bonafide,2.8305521482252516e-08,0.9999999716944785,false_negative,AMR 16 kHz
+E_0006037616,AASIST,1,E_0180,bonafide,bonafide,C09,bonafide,3.137506965344983e-08,0.9999999686249303,false_negative,AMR 8 kHz
+E_0002853687,AASIST,1,E_3172,bonafide,bonafide,C08,bonafide,3.1514694853740366e-08,0.9999999684853051,false_negative,Opus 8 kHz
+E_0000159085,AASIST,1,E_5344,bonafide,bonafide,C09,bonafide,3.171235007926043e-08,0.9999999682876499,false_negative,AMR 8 kHz
+E_0002525107,AASIST,1,E_3498,bonafide,bonafide,C09,bonafide,3.255355096598578e-08,0.999999967446449,false_negative,AMR 8 kHz
+E_0004718846,AASIST,1,E_3172,bonafide,bonafide,C09,bonafide,3.289584782351085e-08,0.9999999671041522,false_negative,AMR 8 kHz
+E_0002181798,AASIST,1,E_3172,bonafide,bonafide,C10,bonafide,3.5345646409723486e-08,0.9999999646543536,false_negative,Speex 8 kHz
+E_0003150755,AASIST,1,E_4283,bonafide,bonafide,C09,bonafide,3.663544489995729e-08,0.9999999633645551,false_negative,AMR 8 kHz
+E_0001771856,AASIST,1,E_1721,bonafide,bonafide,C06,bonafide,3.747705790146938e-08,0.9999999625229421,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0004090226,AASIST,1,E_2321,bonafide,bonafide,C10,bonafide,3.826670180728797e-08,0.9999999617332982,false_negative,Speex 8 kHz
+E_0007077465,AASIST,1,E_4892,bonafide,bonafide,C09,bonafide,3.8669654145451204e-08,0.9999999613303459,false_negative,AMR 8 kHz
+E_0000768008,AASIST,1,E_2175,bonafide,bonafide,C09,bonafide,3.9363815318438355e-08,0.9999999606361847,false_negative,AMR 8 kHz
+E_0000822095,AASIST,1,E_3548,bonafide,bonafide,C09,bonafide,3.984910179610779e-08,0.9999999601508982,false_negative,AMR 8 kHz
+E_0002148771,AASIST,1,E_0197,bonafide,bonafide,C09,bonafide,4.105260842379721e-08,0.9999999589473916,false_negative,AMR 8 kHz
+E_0001650619,AASIST,1,E_4863,bonafide,bonafide,C10,bonafide,4.3821138717703434e-08,0.9999999561788613,false_negative,Speex 8 kHz
+E_0003596419,AASIST,1,E_1993,bonafide,bonafide,C10,bonafide,4.388236618524388e-08,0.9999999561176338,false_negative,Speex 8 kHz
+E_0001013038,AASIST,1,E_5344,bonafide,bonafide,C11,bonafide,4.4183451564094867e-08,0.9999999558165484,false_negative,Varied calling/PSTN-like pipelines 8 kHz
+E_0005373846,AASIST,1,E_2265,bonafide,bonafide,C10,bonafide,4.4218438688403694e-08,0.9999999557815613,false_negative,Speex 8 kHz
+E_0009688268,AASIST,1,E_4084,bonafide,bonafide,C10,bonafide,4.4762462181324736e-08,0.9999999552375378,false_negative,Speex 8 kHz
+E_0006752790,AASIST,1,E_2779,bonafide,bonafide,C02,bonafide,4.5425238681673363e-08,0.9999999545747613,false_negative,AMR 16 kHz
+E_0003776683,AASIST,1,E_3330,bonafide,bonafide,C09,bonafide,4.807122522265672e-08,0.9999999519287748,false_negative,AMR 8 kHz
+E_0007383455,AASIST,1,E_3327,bonafide,bonafide,C10,bonafide,4.8235630600856894e-08,0.9999999517643694,false_negative,Speex 8 kHz
+E_0000331203,AASIST,1,E_4892,bonafide,bonafide,C11,bonafide,4.901018257896794e-08,0.9999999509898174,false_negative,Varied calling/PSTN-like pipelines 8 kHz
+E_0006597962,AASIST,1,E_5337,bonafide,bonafide,C08,bonafide,5.083592924393088e-08,0.9999999491640708,false_negative,Opus 8 kHz
+E_0006372816,AASIST,1,E_4836,bonafide,bonafide,C09,bonafide,5.149347614974431e-08,0.9999999485065239,false_negative,AMR 8 kHz
+E_0001843432,AASIST,1,E_4819,bonafide,bonafide,C09,bonafide,5.186686635738624e-08,0.9999999481331336,false_negative,AMR 8 kHz
+E_0001709074,AASIST,1,E_0219,bonafide,bonafide,C10,bonafide,5.210106124309277e-08,0.9999999478989388,false_negative,Speex 8 kHz
+E_0004666023,AASIST,1,E_1029,bonafide,bonafide,C10,bonafide,5.2374460324244865e-08,0.9999999476255397,false_negative,Speex 8 kHz
+E_0009828126,AASIST,1,E_3172,bonafide,bonafide,C10,bonafide,5.2498474900630754e-08,0.9999999475015251,false_negative,Speex 8 kHz
+E_0005904659,AASIST,1,E_2633,bonafide,bonafide,C09,bonafide,5.585023643561726e-08,0.9999999441497636,false_negative,AMR 8 kHz
+E_0001879582,AASIST,1,E_4408,bonafide,bonafide,C09,bonafide,5.759894250445541e-08,0.9999999424010575,false_negative,AMR 8 kHz
+E_0002226528,AASIST,1,E_4808,bonafide,bonafide,C10,bonafide,5.8872153374522895e-08,0.9999999411278466,false_negative,Speex 8 kHz
+E_0006257090,AASIST,1,E_3982,bonafide,bonafide,C10,bonafide,5.9573046939931373e-08,0.9999999404269531,false_negative,Speex 8 kHz
+E_0008021306,AASIST,1,E_5337,bonafide,bonafide,C02,bonafide,6.074175473713694e-08,0.9999999392582453,false_negative,AMR 16 kHz
+E_0005051054,AASIST,1,E_3262,bonafide,bonafide,C09,bonafide,6.11941075590039e-08,0.9999999388058924,false_negative,AMR 8 kHz
+E_0005413217,AASIST,1,E_3951,bonafide,bonafide,C02,bonafide,6.342121849911564e-08,0.9999999365787815,false_negative,AMR 16 kHz
+E_0000649641,AASIST,1,E_4580,bonafide,bonafide,C09,bonafide,6.354738957270456e-08,0.9999999364526104,false_negative,AMR 8 kHz
+E_0002622050,AASIST,1,E_4808,bonafide,bonafide,C10,bonafide,6.527275075995931e-08,0.9999999347272492,false_negative,Speex 8 kHz
+E_0003269986,AASIST,1,E_2779,bonafide,bonafide,C09,bonafide,6.541770147805437e-08,0.9999999345822985,false_negative,AMR 8 kHz
+E_0006978489,AASIST,1,E_4836,bonafide,bonafide,C10,bonafide,6.705901967052341e-08,0.9999999329409803,false_negative,Speex 8 kHz
+E_0006580551,AASIST-L,1,E_3548,bonafide,bonafide,C10,bonafide,3.1614207779417924e-12,0.9999999999968385,false_negative,Speex 8 kHz
+E_0003449362,AASIST-L,1,E_3172,bonafide,bonafide,C09,bonafide,4.941878069958383e-12,0.9999999999950582,false_negative,AMR 8 kHz
+E_0000553116,AASIST-L,1,E_1742,bonafide,bonafide,C10,bonafide,5.532562255550211e-12,0.9999999999944674,false_negative,Speex 8 kHz
+E_0004723403,AASIST-L,1,E_4162,bonafide,bonafide,C10,bonafide,5.700590173518538e-12,0.9999999999942994,false_negative,Speex 8 kHz
+E_0002973531,AASIST-L,1,E_2333,bonafide,bonafide,C10,bonafide,5.992461301479457e-12,0.9999999999940076,false_negative,Speex 8 kHz
+E_0008753076,AASIST-L,1,E_4695,bonafide,bonafide,C10,bonafide,6.653208799861643e-12,0.9999999999933468,false_negative,Speex 8 kHz
+E_0009449472,AASIST-L,1,E_4556,bonafide,bonafide,C10,bonafide,6.7687270718930215e-12,0.9999999999932313,false_negative,Speex 8 kHz
+E_0009106067,AASIST-L,1,E_2510,bonafide,bonafide,C03,bonafide,7.532777353269626e-12,0.9999999999924672,false_negative,Speex 16 kHz
+E_0008723037,AASIST-L,1,E_2918,bonafide,bonafide,C03,bonafide,7.61655842562714e-12,0.9999999999923834,false_negative,Speex 16 kHz
+E_0001544546,AASIST-L,1,E_4556,bonafide,bonafide,C10,bonafide,8.659844542846518e-12,0.9999999999913401,false_negative,Speex 8 kHz
+E_0002063977,AASIST-L,1,E_3564,bonafide,bonafide,C10,bonafide,9.207181024539768e-12,0.9999999999907928,false_negative,Speex 8 kHz
+E_0002845850,AASIST-L,1,E_1854,bonafide,bonafide,C03,bonafide,1.1292972633414333e-11,0.999999999988707,false_negative,Speex 16 kHz
+E_0000948385,AASIST-L,1,E_4556,bonafide,bonafide,C10,bonafide,1.1550484527167448e-11,0.9999999999884495,false_negative,Speex 8 kHz
+E_0007269208,AASIST-L,1,E_1389,bonafide,bonafide,C09,bonafide,1.2488766097662474e-11,0.9999999999875112,false_negative,AMR 8 kHz
+E_0005051054,AASIST-L,1,E_3262,bonafide,bonafide,C09,bonafide,1.3086441652543357e-11,0.9999999999869136,false_negative,AMR 8 kHz
+E_0009156409,AASIST-L,1,E_4556,bonafide,bonafide,C10,bonafide,1.597035871603314e-11,0.9999999999840297,false_negative,Speex 8 kHz
+E_0002534634,AASIST-L,1,E_0879,bonafide,bonafide,C08,bonafide,1.6217522116890315e-11,0.9999999999837825,false_negative,Opus 8 kHz
+E_0005119417,AASIST-L,1,E_0214,bonafide,bonafide,C03,bonafide,1.688425094181767e-11,0.9999999999831157,false_negative,Speex 16 kHz
+E_0005221996,AASIST-L,1,E_1854,bonafide,bonafide,C03,bonafide,1.7276244670960672e-11,0.9999999999827237,false_negative,Speex 16 kHz
+E_0006941873,AASIST-L,1,E_2918,bonafide,bonafide,C10,bonafide,1.833016377572605e-11,0.9999999999816699,false_negative,Speex 8 kHz
+E_0003089302,AASIST-L,1,E_3262,bonafide,bonafide,nocodec,bonafide,1.9436360507163464e-11,0.9999999999805637,false_negative,C00 / no encoding-compression
+E_0009644878,AASIST-L,1,E_1854,bonafide,bonafide,C09,bonafide,1.947369002164301e-11,0.9999999999805264,false_negative,AMR 8 kHz
+E_0001719109,AASIST-L,1,E_3553,bonafide,bonafide,C10,bonafide,1.9486618915709464e-11,0.9999999999805134,false_negative,Speex 8 kHz
+E_0000494807,AASIST-L,1,E_4713,bonafide,bonafide,C10,bonafide,2.1821565387991626e-11,0.9999999999781785,false_negative,Speex 8 kHz
+E_0007251076,AASIST-L,1,E_2632,bonafide,bonafide,C10,bonafide,2.273511066908096e-11,0.9999999999772649,false_negative,Speex 8 kHz
+E_0004648926,AASIST-L,1,E_2550,bonafide,bonafide,C01,bonafide,2.280064158310946e-11,0.9999999999771993,false_negative,Opus 16 kHz
+E_0002357581,AASIST-L,1,E_1854,bonafide,bonafide,C02,bonafide,2.3935966056432e-11,0.999999999976064,false_negative,AMR 16 kHz
+E_0009197229,AASIST-L,1,E_4862,bonafide,bonafide,C03,bonafide,2.473763902055559e-11,0.9999999999752623,false_negative,Speex 16 kHz
+E_0001358908,AASIST-L,1,E_1755,bonafide,bonafide,C09,bonafide,2.515501348887561e-11,0.999999999974845,false_negative,AMR 8 kHz
+E_0008560693,AASIST-L,1,E_1854,bonafide,bonafide,C09,bonafide,2.5365366057572558e-11,0.9999999999746346,false_negative,AMR 8 kHz
+E_0004174843,AASIST-L,1,E_2918,bonafide,bonafide,C02,bonafide,2.545580586599261e-11,0.9999999999745441,false_negative,AMR 16 kHz
+E_0006516039,AASIST-L,1,E_2081,bonafide,bonafide,C10,bonafide,2.5749680165887412e-11,0.9999999999742504,false_negative,Speex 8 kHz
+E_0004830784,AASIST-L,1,E_1854,bonafide,bonafide,C10,bonafide,2.6298848515571294e-11,0.9999999999737011,false_negative,Speex 8 kHz
+E_0007899877,AASIST-L,1,E_1854,bonafide,bonafide,C03,bonafide,2.6306574973933294e-11,0.9999999999736934,false_negative,Speex 16 kHz
+E_0007452726,AASIST-L,1,E_2874,bonafide,bonafide,C09,bonafide,2.7879984779155542e-11,0.99999999997212,false_negative,AMR 8 kHz
+E_0003902403,AASIST-L,1,E_4408,bonafide,bonafide,C11,bonafide,2.8922553588217603e-11,0.9999999999710775,false_negative,Varied calling/PSTN-like pipelines 8 kHz
+E_0001879582,AASIST-L,1,E_4408,bonafide,bonafide,C09,bonafide,2.91464491430915e-11,0.9999999999708535,false_negative,AMR 8 kHz
+E_0004624470,AASIST-L,1,E_2333,bonafide,bonafide,C10,bonafide,2.9627977155000096e-11,0.999999999970372,false_negative,Speex 8 kHz
+E_0005400908,AASIST-L,1,E_0011,bonafide,bonafide,C08,bonafide,3.036925572130755e-11,0.9999999999696307,false_negative,Opus 8 kHz
+E_0008449996,AASIST-L,1,E_2690,bonafide,bonafide,C10,bonafide,3.152570912656749e-11,0.9999999999684743,false_negative,Speex 8 kHz
+E_0001781788,AASIST-L,1,E_2874,bonafide,bonafide,C10,bonafide,3.1851361825818714e-11,0.9999999999681486,false_negative,Speex 8 kHz
+E_0005667798,AASIST-L,1,E_3919,bonafide,bonafide,C10,bonafide,3.278824087238341e-11,0.9999999999672118,false_negative,Speex 8 kHz
+E_0008313586,AASIST-L,1,E_1854,bonafide,bonafide,C10,bonafide,3.591487524046144e-11,0.9999999999640852,false_negative,Speex 8 kHz
+E_0001726906,AASIST-L,1,E_5162,bonafide,bonafide,C06,bonafide,3.7042355294225615e-11,0.9999999999629576,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0004552500,AASIST-L,1,E_3639,bonafide,bonafide,C10,bonafide,3.7185636514447395e-11,0.9999999999628144,false_negative,Speex 8 kHz
+E_0005564436,AASIST-L,1,E_4713,bonafide,bonafide,C03,bonafide,3.937486794947098e-11,0.9999999999606252,false_negative,Speex 16 kHz
+E_0003534445,AASIST-L,1,E_4016,bonafide,bonafide,C10,bonafide,4.0622435970583126e-11,0.9999999999593776,false_negative,Speex 8 kHz
+E_0009467727,AASIST-L,1,E_4556,bonafide,bonafide,C09,bonafide,4.100371778226197e-11,0.9999999999589962,false_negative,AMR 8 kHz
+E_0005825864,AASIST-L,1,E_0514,bonafide,bonafide,C10,bonafide,4.1162000891104e-11,0.999999999958838,false_negative,Speex 8 kHz
+E_0006638411,AASIST-L,1,E_1099,bonafide,bonafide,C10,bonafide,4.126009950367049e-11,0.9999999999587399,false_negative,Speex 8 kHz
+E_0000708280,AASIST-L,1,E_2690,bonafide,bonafide,C09,bonafide,4.135101636104643e-11,0.999999999958649,false_negative,AMR 8 kHz
+E_0006664301,AASIST-L,1,E_0215,bonafide,bonafide,C10,bonafide,4.177099291458042e-11,0.999999999958229,false_negative,Speex 8 kHz
+E_0009517088,AASIST-L,1,E_0060,bonafide,bonafide,C10,bonafide,4.1983139187351526e-11,0.9999999999580169,false_negative,Speex 8 kHz
+E_0004228885,AASIST-L,1,E_4084,bonafide,bonafide,C09,bonafide,4.3911600050572375e-11,0.9999999999560883,false_negative,AMR 8 kHz
+E_0002261818,AASIST-L,1,E_0310,bonafide,bonafide,C10,bonafide,4.415330601137413e-11,0.9999999999558467,false_negative,Speex 8 kHz
+E_0007821421,AASIST-L,1,E_0150,bonafide,bonafide,C10,bonafide,4.445786794260442e-11,0.9999999999555421,false_negative,Speex 8 kHz
+E_0004440896,AASIST-L,1,E_2918,bonafide,bonafide,C10,bonafide,4.6068052150793903e-11,0.999999999953932,false_negative,Speex 8 kHz
+E_0004217817,AASIST-L,1,E_2715,bonafide,bonafide,C10,bonafide,4.6313768792272114e-11,0.9999999999536863,false_negative,Speex 8 kHz
+E_0001624292,AASIST-L,1,E_0403,bonafide,bonafide,C09,bonafide,4.634399114467058e-11,0.999999999953656,false_negative,AMR 8 kHz
+E_0007566364,AASIST-L,1,E_2690,bonafide,bonafide,C03,bonafide,4.887306878642583e-11,0.999999999951127,false_negative,Speex 16 kHz
+E_0001304530,LFCC+LCNN,0,E_2612,A18,AC3,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0001305125,LFCC+LCNN,0,E_3285,A30,AC2,C04,spoof,1.0,1.0,false_positive,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0001306028,LFCC+LCNN,0,E_2682,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001306097,LFCC+LCNN,0,E_2155,A30,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001307071,LFCC+LCNN,0,E_4572,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001307106,LFCC+LCNN,0,E_4408,A30,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001307935,LFCC+LCNN,0,E_2882,A20,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001308111,LFCC+LCNN,0,E_0178,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001308191,LFCC+LCNN,0,E_4435,A19,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001308522,LFCC+LCNN,0,E_3331,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001300837,LFCC+LCNN,0,E_3234,A30,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001300958,LFCC+LCNN,1,E_2633,bonafide,bonafide,C05,bonafide,7.054086659123618e-27,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0001309203,LFCC+LCNN,0,E_3117,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001309479,LFCC+LCNN,0,E_1565,A30,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0001309613,LFCC+LCNN,0,E_4451,A18,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009990188,LFCC+LCNN,0,E_4638,A30,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009990279,LFCC+LCNN,0,E_3130,A18,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009990696,LFCC+LCNN,0,E_3706,A19,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009991371,LFCC+LCNN,0,E_5344,A17,AC2,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009991990,LFCC+LCNN,0,E_0698,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009992180,LFCC+LCNN,0,E_3909,A19,AC1,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009992757,LFCC+LCNN,0,E_1491,A17,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009992869,LFCC+LCNN,0,E_3285,A17,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009993101,LFCC+LCNN,0,E_4328,A30,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009993271,LFCC+LCNN,1,E_2614,bonafide,bonafide,C05,bonafide,3.569599056780447e-30,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0000002629,LFCC+LCNN,0,E_5342,A19,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009994133,LFCC+LCNN,0,E_4954,A18,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009984729,LFCC+LCNN,0,E_4512,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009984945,LFCC+LCNN,1,E_4818,bonafide,bonafide,C05,bonafide,3.446851868498565e-22,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0009985504,LFCC+LCNN,0,E_2066,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009985919,LFCC+LCNN,0,E_2807,A30,AC1,C01,spoof,1.0,1.0,false_positive,Opus 16 kHz
+E_0009986277,LFCC+LCNN,1,E_0237,bonafide,bonafide,C05,bonafide,5.892859987330165e-25,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0009986407,LFCC+LCNN,0,E_3310,A27,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009987014,LFCC+LCNN,1,E_3780,bonafide,bonafide,C06,bonafide,2.0190982444051874e-17,1.0,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0009988193,LFCC+LCNN,0,E_3268,A30,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009988725,LFCC+LCNN,0,E_2718,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009989295,LFCC+LCNN,0,E_1571,A30,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009989354,LFCC+LCNN,0,E_2081,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009989379,LFCC+LCNN,0,E_2948,A30,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009982440,LFCC+LCNN,0,E_0017,A19,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009983152,LFCC+LCNN,0,E_1746,A18,AC1,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009983254,LFCC+LCNN,0,E_2986,A29,AC1,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009983352,LFCC+LCNN,0,E_2824,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009983365,LFCC+LCNN,0,E_0884,A20,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009983663,LFCC+LCNN,0,E_3291,A18,AC2,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009983933,LFCC+LCNN,0,E_1870,A19,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009984031,LFCC+LCNN,1,E_1575,bonafide,bonafide,C05,bonafide,1.8497358417042014e-24,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0009984176,LFCC+LCNN,0,E_5108,A17,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009984195,LFCC+LCNN,1,E_4905,bonafide,bonafide,C05,bonafide,8.524651822871715e-25,1.0,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0009984408,LFCC+LCNN,0,E_1111,A19,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0000003799,LFCC+LCNN,0,E_3687,A18,AC1,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0000003818,LFCC+LCNN,0,E_4867,A18,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009984619,LFCC+LCNN,0,E_0371,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009978309,LFCC+LCNN,0,E_0312,A30,AC1,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009978668,LFCC+LCNN,0,E_0653,A30,AC2,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009979319,LFCC+LCNN,0,E_3234,A18,AC3,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009979730,LFCC+LCNN,0,E_1491,A17,AC3,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009979897,LFCC+LCNN,0,E_2824,A30,AC2,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009980301,LFCC+LCNN,0,E_4083,A18,AC2,nocodec,spoof,1.0,1.0,false_positive,C00 / no encoding-compression
+E_0009981210,LFCC+LCNN,0,E_0173,A26,AC2,C06,spoof,1.0,1.0,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0002225152,XLS-R+Nes2Net,1,E_3615,bonafide,bonafide,C03,bonafide,1.0123205385070833e-07,0.9999998987679461,false_negative,Speex 16 kHz
+E_0002108564,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C04,bonafide,3.0160887831698346e-07,0.9999996983911217,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0003745912,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C06,bonafide,1.7383850945407175e-06,0.9999982616149055,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0003695915,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,nocodec,bonafide,2.522516069802805e-06,0.9999974774839302,false_negative,C00 / no encoding-compression
+E_0005336650,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C01,bonafide,3.547638243617257e-06,0.9999964523617564,false_negative,Opus 16 kHz
+E_0002763279,XLS-R+Nes2Net,1,E_3739,bonafide,bonafide,C03,bonafide,3.6670860481535783e-06,0.9999963329139518,false_negative,Speex 16 kHz
+E_0000430717,XLS-R+Nes2Net,1,E_4792,bonafide,bonafide,C04,bonafide,3.8168259379744995e-06,0.999996183174062,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0008852009,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,C06,bonafide,5.53046993445605e-06,0.9999944695300655,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0008322877,XLS-R+Nes2Net,1,E_3079,bonafide,bonafide,C04,bonafide,6.129414941824507e-06,0.9999938705850582,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0001884829,XLS-R+Nes2Net,1,E_4570,bonafide,bonafide,C06,bonafide,6.210993888089433e-06,0.9999937890061119,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0002799549,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C06,bonafide,6.6044958657585084e-06,0.9999933955041342,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0001015980,XLS-R+Nes2Net,1,E_0246,bonafide,bonafide,C04,bonafide,6.928647962922696e-06,0.9999930713520371,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0008019416,XLS-R+Nes2Net,1,E_4892,bonafide,bonafide,C02,bonafide,7.352195552812191e-06,0.9999926478044472,false_negative,AMR 16 kHz
+E_0000273503,XLS-R+Nes2Net,1,E_4892,bonafide,bonafide,C10,bonafide,7.418456789309857e-06,0.9999925815432107,false_negative,Speex 8 kHz
+E_0008120075,XLS-R+Nes2Net,1,E_4938,bonafide,bonafide,C02,bonafide,9.183551810565405e-06,0.9999908164481894,false_negative,AMR 16 kHz
+E_0004127541,XLS-R+Nes2Net,1,E_4672,bonafide,bonafide,C02,bonafide,1.053311916621169e-05,0.9999894668808338,false_negative,AMR 16 kHz
+E_0005352502,XLS-R+Nes2Net,1,E_2265,bonafide,bonafide,C05,bonafide,1.0753859896794893e-05,0.9999892461401032,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0005273048,XLS-R+Nes2Net,1,E_2893,bonafide,bonafide,C01,bonafide,1.0852775631065015e-05,0.9999891472243689,false_negative,Opus 16 kHz
+E_0007083315,XLS-R+Nes2Net,1,E_2477,bonafide,bonafide,nocodec,bonafide,1.1995591194136068e-05,0.9999880044088059,false_negative,C00 / no encoding-compression
+E_0009100017,XLS-R+Nes2Net,1,E_2265,bonafide,bonafide,C02,bonafide,1.210465870826738e-05,0.9999878953412917,false_negative,AMR 16 kHz
+E_0001333311,XLS-R+Nes2Net,1,E_5108,bonafide,bonafide,C07,bonafide,1.275725389859872e-05,0.9999872427461014,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0009264822,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,nocodec,bonafide,1.2829896149924025e-05,0.9999871701038501,false_negative,C00 / no encoding-compression
+E_0007756722,XLS-R+Nes2Net,1,E_4570,bonafide,bonafide,C05,bonafide,1.2916040759591851e-05,0.9999870839592404,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0008117010,XLS-R+Nes2Net,1,E_3566,bonafide,bonafide,C07,bonafide,1.3561895684688352e-05,0.9999864381043153,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0009015647,XLS-R+Nes2Net,1,E_4570,bonafide,bonafide,nocodec,bonafide,1.3793102880299557e-05,0.9999862068971197,false_negative,C00 / no encoding-compression
+E_0006695410,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,nocodec,bonafide,1.3830300304107368e-05,0.9999861696996959,false_negative,C00 / no encoding-compression
+E_0004782150,XLS-R+Nes2Net,0,E_4867,A28,AC1,nocodec,spoof,0.9999856948852539,0.9999856948852539,false_positive,C00 / no encoding-compression
+E_0008144462,XLS-R+Nes2Net,1,E_0801,bonafide,bonafide,C07,bonafide,1.473951488151215e-05,0.9999852604851185,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0005867468,XLS-R+Nes2Net,1,E_4792,bonafide,bonafide,C01,bonafide,1.4932257727195974e-05,0.9999850677422728,false_negative,Opus 16 kHz
+E_0002569764,XLS-R+Nes2Net,1,E_3079,bonafide,bonafide,C05,bonafide,1.5264640751411207e-05,0.9999847353592486,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0006373526,XLS-R+Nes2Net,1,E_2477,bonafide,bonafide,C01,bonafide,1.6317791960318573e-05,0.9999836822080397,false_negative,Opus 16 kHz
+E_0006647216,XLS-R+Nes2Net,1,E_4892,bonafide,bonafide,C07,bonafide,1.6467052773805335e-05,0.9999835329472262,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0000082755,XLS-R+Nes2Net,1,E_2398,bonafide,bonafide,C02,bonafide,1.648888246563729e-05,0.9999835111175344,false_negative,AMR 16 kHz
+E_0005029707,XLS-R+Nes2Net,1,E_5369,bonafide,bonafide,C02,bonafide,1.6638385204714723e-05,0.9999833616147953,false_negative,AMR 16 kHz
+E_0009463097,XLS-R+Nes2Net,1,E_2409,bonafide,bonafide,C03,bonafide,1.6839570889715105e-05,0.9999831604291103,false_negative,Speex 16 kHz
+E_0002597515,XLS-R+Nes2Net,1,E_1856,bonafide,bonafide,C04,bonafide,1.8691454897634685e-05,0.9999813085451024,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0002423030,XLS-R+Nes2Net,1,E_1186,bonafide,bonafide,C01,bonafide,1.8696537154028192e-05,0.999981303462846,false_negative,Opus 16 kHz
+E_0005811521,XLS-R+Nes2Net,1,E_2398,bonafide,bonafide,C09,bonafide,1.8713231838773936e-05,0.9999812867681612,false_negative,AMR 8 kHz
+E_0008304011,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C02,bonafide,1.8718514184001833e-05,0.999981281485816,false_negative,AMR 16 kHz
+E_0005502160,XLS-R+Nes2Net,1,E_2241,bonafide,bonafide,C01,bonafide,1.9359384168637916e-05,0.9999806406158314,false_negative,Opus 16 kHz
+E_0003743543,XLS-R+Nes2Net,1,E_2066,bonafide,bonafide,C04,bonafide,2.0038771253894083e-05,0.9999799612287461,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0009151775,XLS-R+Nes2Net,1,E_3139,bonafide,bonafide,C02,bonafide,2.0765000954270363e-05,0.9999792349990457,false_negative,AMR 16 kHz
+E_0002251548,XLS-R+Nes2Net,1,E_1934,bonafide,bonafide,C04,bonafide,2.1452107830555178e-05,0.9999785478921694,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0005435514,XLS-R+Nes2Net,1,E_3079,bonafide,bonafide,nocodec,bonafide,2.184528966608923e-05,0.9999781547103339,false_negative,C00 / no encoding-compression
+E_0004572912,XLS-R+Nes2Net,1,E_2893,bonafide,bonafide,C05,bonafide,2.1964107872918248e-05,0.9999780358921271,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0006196928,XLS-R+Nes2Net,1,E_2066,bonafide,bonafide,C10,bonafide,2.3436065021087416e-05,0.9999765639349789,false_negative,Speex 8 kHz
+E_0005799617,XLS-R+Nes2Net,1,E_2265,bonafide,bonafide,C04,bonafide,2.436200884403661e-05,0.999975637991156,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0006297038,XLS-R+Nes2Net,1,E_0197,bonafide,bonafide,C03,bonafide,2.4802371626719832e-05,0.9999751976283733,false_negative,Speex 16 kHz
+E_0002004175,XLS-R+Nes2Net,1,E_3079,bonafide,bonafide,nocodec,bonafide,2.5361243388033472e-05,0.999974638756612,false_negative,C00 / no encoding-compression
+E_0003560379,XLS-R+Nes2Net,1,E_2265,bonafide,bonafide,nocodec,bonafide,2.542466791055631e-05,0.9999745753320894,false_negative,C00 / no encoding-compression
+E_0002474537,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,nocodec,bonafide,2.5797789930948056e-05,0.999974202210069,false_negative,C00 / no encoding-compression
+E_0006853553,XLS-R+Nes2Net,1,E_3094,bonafide,bonafide,C02,bonafide,2.6377154426882043e-05,0.9999736228455731,false_negative,AMR 16 kHz
+E_0008178432,XLS-R+Nes2Net,1,E_5098,bonafide,bonafide,C06,bonafide,2.736965507210698e-05,0.9999726303449279,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0002682318,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,nocodec,bonafide,2.8723299692501314e-05,0.9999712767003075,false_negative,C00 / no encoding-compression
+E_0009747563,XLS-R+Nes2Net,1,E_3267,bonafide,bonafide,C05,bonafide,2.894992576329969e-05,0.9999710500742367,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0007068996,XLS-R+Nes2Net,1,E_5158,bonafide,bonafide,C05,bonafide,2.902741289290134e-05,0.9999709725871071,false_negative,"MP3 16 kHz, 45-256 kbit/s"
+E_0006410832,XLS-R+Nes2Net,1,E_3262,bonafide,bonafide,C02,bonafide,2.9169243134674616e-05,0.9999708307568653,false_negative,AMR 16 kHz
+E_0004419784,XLS-R+Nes2Net,1,E_1452,bonafide,bonafide,C07,bonafide,2.979296914418228e-05,0.9999702070308558,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0004166910,XLS-R+Nes2Net,0,E_2986,A28,AC2,nocodec,spoof,0.9999699592590332,0.9999699592590332,false_positive,C00 / no encoding-compression
+E_0004100741,XLS-R+Nes2Net,1,E_3566,bonafide,bonafide,C03,bonafide,3.039516923308838e-05,0.9999696048307669,false_negative,Speex 16 kHz
+E_0008501537,XLS-R+AASIST,0,E_2066,A28,AC2,C11,spoof,0.9999785423278809,0.9999785423278809,false_positive,Varied calling/PSTN-like pipelines 8 kHz
+E_0009392843,XLS-R+AASIST,0,E_2066,A28,AC2,nocodec,spoof,0.9999778270721436,0.9999778270721436,false_positive,C00 / no encoding-compression
+E_0000540113,XLS-R+AASIST,0,E_4428,A30,AC3,C11,spoof,0.9998849630355835,0.9998849630355835,false_positive,Varied calling/PSTN-like pipelines 8 kHz
+E_0006016180,XLS-R+AASIST,0,E_4428,A30,AC3,C08,spoof,0.9998599290847778,0.9998599290847778,false_positive,Opus 8 kHz
+E_0008828284,XLS-R+AASIST,0,E_4512,A28,AC1,nocodec,spoof,0.99981290102005,0.99981290102005,false_positive,C00 / no encoding-compression
+E_0006375591,XLS-R+AASIST,0,E_4512,A28,AC1,C06,spoof,0.9998067021369934,0.9998067021369934,false_positive,"M4A 16 kHz, 16-128 kbit/s"
+E_0009386480,XLS-R+AASIST,1,E_4732,bonafide,bonafide,C01,bonafide,0.00019402899488341063,0.9998059710051166,false_negative,Opus 16 kHz
+E_0003587788,XLS-R+AASIST,1,E_0540,bonafide,bonafide,C04,bonafide,0.00019492016872391105,0.9998050798312761,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0002034944,XLS-R+AASIST,1,E_4677,bonafide,bonafide,C02,bonafide,0.00019568197603803128,0.999804318023962,false_negative,AMR 16 kHz
+E_0009917565,XLS-R+AASIST,1,E_0424,bonafide,bonafide,C10,bonafide,0.00019653294293675572,0.9998034670570632,false_negative,Speex 8 kHz
+E_0007282922,XLS-R+AASIST,1,E_1565,bonafide,bonafide,C03,bonafide,0.00019723110017366707,0.9998027688998263,false_negative,Speex 16 kHz
+E_0009750157,XLS-R+AASIST,1,E_0110,bonafide,bonafide,C07,bonafide,0.00019781454466283321,0.9998021854553372,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0008746380,XLS-R+AASIST,1,E_2813,bonafide,bonafide,C03,bonafide,0.00019850910757668316,0.9998014908924233,false_negative,Speex 16 kHz
+E_0004880672,XLS-R+AASIST,1,E_0237,bonafide,bonafide,C10,bonafide,0.00019883191271219403,0.9998011680872878,false_negative,Speex 8 kHz
+E_0000941552,XLS-R+AASIST,1,E_2612,bonafide,bonafide,C07,bonafide,0.0001989174197660759,0.9998010825802339,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0001063980,XLS-R+AASIST,1,E_2813,bonafide,bonafide,C02,bonafide,0.00019904035434592515,0.9998009596456541,false_negative,AMR 16 kHz
+E_0004194504,XLS-R+AASIST,1,E_2401,bonafide,bonafide,C01,bonafide,0.00019913013966288418,0.9998008698603371,false_negative,Opus 16 kHz
+E_0006652532,XLS-R+AASIST,1,E_2749,bonafide,bonafide,C10,bonafide,0.00019915368466172367,0.9998008463153383,false_negative,Speex 8 kHz
+E_0003335951,XLS-R+AASIST,1,E_3025,bonafide,bonafide,C02,bonafide,0.0001992345933103934,0.9998007654066896,false_negative,AMR 16 kHz
+E_0002748167,XLS-R+AASIST,1,E_3172,bonafide,bonafide,C06,bonafide,0.00019927146786358207,0.9998007285321364,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0005486734,XLS-R+AASIST,1,E_4739,bonafide,bonafide,C02,bonafide,0.0001994214253500104,0.99980057857465,false_negative,AMR 16 kHz
+E_0003380873,XLS-R+AASIST,1,E_0738,bonafide,bonafide,C04,bonafide,0.00019946135580539703,0.9998005386441946,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0004895551,XLS-R+AASIST,0,E_4428,A30,AC3,C09,spoof,0.9998002648353577,0.9998002648353577,false_positive,AMR 8 kHz
+E_0007472420,XLS-R+AASIST,1,E_0286,bonafide,bonafide,C01,bonafide,0.0002002710971282795,0.9997997289028717,false_negative,Opus 16 kHz
+E_0009815165,XLS-R+AASIST,1,E_4720,bonafide,bonafide,C03,bonafide,0.00020040253002662212,0.9997995974699734,false_negative,Speex 16 kHz
+E_0007256976,XLS-R+AASIST,1,E_1994,bonafide,bonafide,C09,bonafide,0.00020055293862242252,0.9997994470613776,false_negative,AMR 8 kHz
+E_0003935910,XLS-R+AASIST,1,E_4752,bonafide,bonafide,C07,bonafide,0.00020064934506081045,0.9997993506549392,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0009661627,XLS-R+AASIST,1,E_4145,bonafide,bonafide,C04,bonafide,0.00020074982603546232,0.9997992501739645,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0002504345,XLS-R+AASIST,1,E_0344,bonafide,bonafide,C04,bonafide,0.00020091909391339868,0.9997990809060866,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0008595285,XLS-R+AASIST,1,E_1575,bonafide,bonafide,C04,bonafide,0.0002011452743317932,0.9997988547256682,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0006002337,XLS-R+AASIST,1,E_1489,bonafide,bonafide,C03,bonafide,0.0002011536998907104,0.9997988463001093,false_negative,Speex 16 kHz
+E_0003979066,XLS-R+AASIST,1,E_4145,bonafide,bonafide,C10,bonafide,0.00020132545614615083,0.9997986745438538,false_negative,Speex 8 kHz
+E_0000341978,XLS-R+AASIST,1,E_0284,bonafide,bonafide,C02,bonafide,0.00020144354493822902,0.9997985564550618,false_negative,AMR 16 kHz
+E_0001186073,XLS-R+AASIST,1,E_4145,bonafide,bonafide,C10,bonafide,0.00020155342645011842,0.9997984465735499,false_negative,Speex 8 kHz
+E_0009341226,XLS-R+AASIST,1,E_3244,bonafide,bonafide,C04,bonafide,0.00020156150276307017,0.9997984384972369,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0001676815,XLS-R+AASIST,1,E_3522,bonafide,bonafide,C10,bonafide,0.0002019092789851129,0.9997980907210149,false_negative,Speex 8 kHz
+E_0001312370,XLS-R+AASIST,1,E_0369,bonafide,bonafide,C10,bonafide,0.00020202482119202614,0.999797975178808,false_negative,Speex 8 kHz
+E_0005970608,XLS-R+AASIST,1,E_2427,bonafide,bonafide,C04,bonafide,0.00020202944870106876,0.9997979705512989,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0004430711,XLS-R+AASIST,1,E_1065,bonafide,bonafide,C02,bonafide,0.00020219999714754522,0.9997978000028525,false_negative,AMR 16 kHz
+E_0001427399,XLS-R+AASIST,1,E_2030,bonafide,bonafide,C08,bonafide,0.00020221425802446902,0.9997977857419755,false_negative,Opus 8 kHz
+E_0004222819,XLS-R+AASIST,1,E_3172,bonafide,bonafide,C06,bonafide,0.00020229951769579202,0.9997977004823042,false_negative,"M4A 16 kHz, 16-128 kbit/s"
+E_0008282658,XLS-R+AASIST,1,E_1639,bonafide,bonafide,C03,bonafide,0.0002023670240305364,0.9997976329759695,false_negative,Speex 16 kHz
+E_0000547093,XLS-R+AASIST,1,E_0540,bonafide,bonafide,C02,bonafide,0.00020254017726983875,0.9997974598227302,false_negative,AMR 16 kHz
+E_0008213256,XLS-R+AASIST,1,E_5304,bonafide,bonafide,C07,bonafide,0.0002025608264375478,0.9997974391735625,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0006461415,XLS-R+AASIST,1,E_3548,bonafide,bonafide,C08,bonafide,0.00020269685774110258,0.9997973031422589,false_negative,Opus 8 kHz
+E_0001170012,XLS-R+AASIST,1,E_5371,bonafide,bonafide,C02,bonafide,0.0002027090231422335,0.9997972909768578,false_negative,AMR 16 kHz
+E_0000798037,XLS-R+AASIST,1,E_0967,bonafide,bonafide,C07,bonafide,0.00020279522868804634,0.999797204771312,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0009502720,XLS-R+AASIST,1,E_0893,bonafide,bonafide,C02,bonafide,0.0002028261951636523,0.9997971738048363,false_negative,AMR 16 kHz
+E_0001212979,XLS-R+AASIST,1,E_0143,bonafide,bonafide,C10,bonafide,0.00020284437050577253,0.9997971556294942,false_negative,Speex 8 kHz
+E_0003040207,XLS-R+AASIST,1,E_1313,bonafide,bonafide,C04,bonafide,0.00020299179595895112,0.999797008204041,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0002521435,XLS-R+AASIST,1,E_1247,bonafide,bonafide,C10,bonafide,0.00020303418568801135,0.999796965814312,false_negative,Speex 8 kHz
+E_0003474316,XLS-R+AASIST,1,E_4337,bonafide,bonafide,C03,bonafide,0.0002031102922046557,0.9997968897077953,false_negative,Speex 16 kHz
+E_0000125059,XLS-R+AASIST,1,E_1229,bonafide,bonafide,C10,bonafide,0.00020321799092926085,0.9997967820090707,false_negative,Speex 8 kHz
+E_0000941306,XLS-R+AASIST,1,E_4478,bonafide,bonafide,C07,bonafide,0.00020325365767348558,0.9997967463423265,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0006351548,XLS-R+AASIST,1,E_0365,bonafide,bonafide,C02,bonafide,0.00020327631500549614,0.9997967236849945,false_negative,AMR 16 kHz
+E_0003199512,XLS-R+AASIST,1,E_0143,bonafide,bonafide,C07,bonafide,0.0002032978372881189,0.9997967021627119,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0004959934,XLS-R+AASIST,1,E_4713,bonafide,bonafide,C07,bonafide,0.00020331682753749192,0.9997966831724625,false_negative,"MP3 + Encodec 16 kHz, varied"
+E_0004226782,XLS-R+AASIST,1,E_3370,bonafide,bonafide,C04,bonafide,0.00020336841407697648,0.999796631585923,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0007929711,XLS-R+AASIST,1,E_2755,bonafide,bonafide,C04,bonafide,0.00020344792574178427,0.9997965520742582,false_negative,"Encodec 16 kHz, 1.5-24.0 kbit/s"
+E_0009394651,XLS-R+AASIST,1,E_5371,bonafide,bonafide,C08,bonafide,0.0002034541394095868,0.9997965458605904,false_negative,Opus 8 kHz

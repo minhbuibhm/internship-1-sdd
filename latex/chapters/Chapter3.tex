@@ -1,0 +1,266 @@
+﻿\chapter{Reproduce và phân tích kết quả} \label{chap:experiment}
+
+Chương này tái lập benchmark chính với năm mô hình anti-spoofing trên bốn dataset đã giới thiệu ở Chương \ref{chap:background}, sau đó tiến hành phân tích lỗi trên ASVspoof 5 và phân tích cross-dataset để rút ra các phát hiện. Báo cáo phân biệt rõ hai thành phần: (i) các checkpoint \textit{pretrained} đủ điều kiện so sánh trong benchmark chính và (ii) phần do project thực hiện, bao gồm pipeline đánh giá thống nhất, cấu hình eval, error analysis và phân tích so sánh.
+
+\textbf{Đóng góp của chương.} Trong phạm vi báo cáo, ba đóng góp chính được tập trung vào:
+\begin{enumerate}
+    \item \textbf{Pipeline đánh giá thống nhất.} Các notebook eval của bốn dataset được sinh tự động từ một template chung, dùng cùng định dạng kết quả (xem Phần \ref{sec:experiment-setup}) để mọi bước phân tích hậu kỳ như error analysis, score correlation và cross-dataset comparison chạy được trên mọi dataset mà không cần xử lý đặc thù.
+    \item \textbf{Cross-dataset benchmark năm mô hình trên bốn dataset.} Trong số năm mô hình có đại diện hand-crafted (LFCC+LCNN), end-to-end nhỏ (AASIST/AASIST-L) và hai representative SSL systems dùng XLS-R 300M (XLS-R+AASIST, XLS-R+Nes2Net). Bốn dataset bao quát clean benchmark (ASV19 LA), codec-stressed (ASV21 DF), modern-attack (ASV5 Track 1) và in-the-wild domain shift (ITW).
+    \item \textbf{Phân tích lỗi trên ASV5.} Phần \ref{sec:error-analysis} phân tích theo attack, attack tag, codec, score distribution, score correlation và failure overlap, giúp tách \textit{codec robustness gap} ra khỏi \textit{modern-attack robustness gap} và làm rõ điều kiện mà SSL front-end thực sự có lợi.
+\end{enumerate}
+
+ASV5 được chọn làm dataset trung tâm cho phân tích lỗi vì là benchmark mới nhất, có metadata chi tiết nhất (attack ID, attack tag, codec, speaker) và cho EER cao đối với mọi mô hình, là setting chẩn đoán giàu tín hiệu nhất trong bốn dataset.
+
+\section{Thiết lập thí nghiệm} \label{sec:experiment-setup}
+
+Toàn bộ thí nghiệm được thực hiện trên nền tảng Kaggle với GPU T4. Lý do chọn Kaggle là môi trường cung cấp GPU miễn phí đủ cho quy mô suy luận (mô hình SSL 300M trên các tập eval từ vài chục nghìn đến hơn nửa triệu utterance), đồng thời cho phép quản lý dataset và checkpoint dưới dạng \textit{Kaggle Datasets} công khai, hỗ trợ tính khả lập.
+
+\textbf{Mã nguồn và cấu trúc.} Mỗi dataset được đánh giá bằng một notebook riêng: \codepath{notebooks/eval_asvspoof_2019.ipynb}, \codepath{notebooks/eval_asvspoof_2021.ipynb}, \codepath{notebooks/eval_asvspoof_5.ipynb} và \codepath{notebooks/eval_in_the_wild.ipynb}. Các notebook này được sinh tự động từ template chung trong \codepath{scripts/create_eval_notebooks.py}. Cách tổ chức này giữ logic suy luận nhất quán giữa các dataset (cùng cách load checkpoint, cùng cách tính EER) trong khi vẫn cho phép tuỳ biến phần parser metadata cho từng dataset. Việc bổ sung mô hình hoặc dataset mới ở Thực tập 2 chỉ cần thêm một hàm load/parser tương ứng và sinh lại notebook. Để hỗ trợ khả lập và đối chiếu kết quả, toàn bộ mã nguồn của project, bao gồm các Python notebooks, script sinh notebooks, các file kết quả, bản report và mã nguồn LaTeX, được lưu tại repository GitHub: \url{https://github.com/minhbuibhm/internship-1-sdd}.
+
+\textbf{Nguồn checkpoint.} Bốn mô hình được dùng ở chế độ pretrained, không fine-tune thêm trong phạm vi báo cáo: AASIST và AASIST-L từ repository chính thức của tác giả \cite{aasist_github}; XLS-R 300M từ release Fairseq \cite{xlsr_fairseq_checkpoint}; XLS-R + AASIST từ checkpoint công bố bởi nhóm SSL-AASIST \cite{ssl_aasist}; XLS-R + Nes2Net từ release của nhóm Nes2Net \cite{nes2net}. Riêng LFCC+LCNN được huấn luyện lại từ đầu trên ASVspoof 2019 LA khoảng 10 epoch do không có checkpoint công khai phù hợp; vì vậy kết quả của LFCC+LCNN nên được hiểu là \textit{project-specific baseline} chứ không đại diện cho best published LFCC+LCNN recipe.
+
+\textbf{Checkpoint bị loại khỏi benchmark chính.} AASIST3 vẫn được trình bày ở Chương \ref{chap:background} như một kiến trúc trong literature, nhưng kết quả suy luận từ checkpoint Hugging Face công khai không được đưa vào bảng EER, ranking, error analysis hay kết luận của Chương 3. Trong notebook, checkpoint được load bằng identifier \codepath{MTUCI/AASIST3}; tại thời điểm viết báo cáo, identifier này redirect tới \codepath{lab260/AASIST3} trên Hugging Face. Model card của \codepath{lab260/AASIST3} ghi rõ model đã deprecated, khuyến nghị dùng phiên bản cập nhật, và weights public trong repository không phải weights dùng cho kết quả paper \cite{aasist3_hf}. Vì vậy EER đã chạy được xem là artifact kiểm tra reproducibility/checkpoint, không phải bằng chứng về năng lực của kiến trúc AASIST3 hay kết quả paper \cite{aasist3}.
+
+\textbf{Cấu trúc kết quả.} Toàn bộ điểm số đầu ra được lưu vào các file \codepath{results/<dataset>/results.pkl}. Mỗi file là một \texttt{dict} Python với các khoá là tên mô hình; các pkl mới như ASV5 và In-the-Wild còn có thêm một khoá tổng \codepath{__metadata__} cho thông tin chung (tên dataset, split, số utterance, mode tính EER, thời điểm sinh):
+
+\begin{verbatim}
+{
+    "__metadata__": {
+        "dataset":    str,           # vi du: "asvspoof5"
+        "split":      str,           # vi du: "track1_eval"
+        "n_utts":     int,
+        "eer_mode":   str,           # vi du: "spoof_group_vs_all_bonafide"
+        "created_at": str,
+        ...
+    },
+    "<model_name>": {
+        "eer":    float,             # EER (%)
+        "scores": np.ndarray,        # (N,) - diem bonafide
+        "labels": np.ndarray,        # (N,) - 1=bonafide, 0=spoof
+    },
+    ...
+}
+\end{verbatim}
+
+Định dạng đồng nhất này là tiền đề kỹ thuật cho mọi bước phân tích so sánh trong các phần sau.
+
+\section{Kết quả EER tổng hợp}
+
+Bảng \ref{tab:eer-results} tổng hợp EER (\%) của năm mô hình trong benchmark chính trên bốn dataset. Các giá trị được tính trên tập eval của từng dataset bằng \codepath{sklearn} từ điểm số \textit{bonafide} và nhãn ground truth (1 = \textit{bonafide}, 0 = \textit{spoof}). AASIST3 không xuất hiện trong bảng vì checkpoint Hugging Face công khai không đại diện cho weights dùng trong paper, như đã nêu ở Phần \ref{sec:experiment-setup}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+        \textbf{Mô hình} & \textbf{ASV19 LA} & \textbf{ASV21 DF} & \textbf{ASV5 (Track 1)} & \textbf{In-the-Wild}
+        \\ \hline
+        LFCC + LCNN & 19.64 & 33.81 & 42.31 & 70.23
+        \\ \hline
+        AASIST & 4.59 & 17.70 & 35.75 & 41.79
+        \\ \hline
+        AASIST-L & 6.74 & 19.13 & 37.29 & 45.28
+        \\ \hline
+        XLS-R + AASIST & 1.17 & 3.72 & \textbf{19.60} & 10.91
+        \\ \hline
+        XLS-R + Nes2Net & \textbf{0.45} & \textbf{2.93} & 21.58 & \textbf{5.57}
+    \end{tabular}
+    \caption{EER (\%) của năm mô hình trong benchmark chính trên bốn dataset. Số nhỏ hơn là tốt hơn.}
+    \label{tab:eer-results}
+\end{table}
+
+Một số xu hướng có thể quan sát từ Bảng \ref{tab:eer-results}:
+\begin{itemize}
+    \item \textbf{Dải EER trải rộng đáng kể} giữa các mô hình trên cùng một dataset. Trên ASVspoof 2019 LA, khoảng cách giữa mô hình tốt nhất quan sát được (XLS-R + Nes2Net, 0.45\%) và kém nhất trong benchmark chính (LFCC+LCNN, 19.64\%) là khoảng 19 điểm phần trăm. Trên In-the-Wild, khoảng cách này rộng hơn nữa (5.57\% so với 70.23\%).
+    \item \textbf{Leaderboard inversion giữa các dataset.} Thứ tự xếp hạng các mô hình không được bảo toàn khi đổi dataset. XLS-R + Nes2Net dẫn đầu trên ASV19 LA, ASV21 DF và ITW, nhưng trên ASV5 lại bị XLS-R + AASIST vượt qua (19.60\% so với 21.58\%). Quan sát này cho thấy hiệu năng trên một benchmark sạch không dự đoán trực tiếp được hành vi trên modern-attack hay in-the-wild benchmark -- một dataset không đủ để đánh giá toàn diện.
+    \item \textbf{Khoảng cách giữa nhóm dùng XLS-R và phần còn lại nới rộng theo độ khó của dataset.} Trên ASV19 LA, gap giữa XLS-R + Nes2Net và AASIST là khoảng 4 pp; trên ITW, gap này lên tới 36 pp. Điều này gợi ý SSL front-end mang lại lợi thế lớn nhất khi dataset rời xa phân bố huấn luyện gốc.
+    \item \textbf{Modern-attack robustness vẫn chưa được giải quyết.} Hai mô hình dùng XLS-R 300M có EER trên ASV5 ở mức 19--22\%, thấp hơn các mô hình không dùng SSL front-end nhưng vẫn cao hơn nhiều so với ASV19 LA. SSL front-end giúp thu hẹp gap nhưng không xoá bỏ.
+\end{itemize}
+
+Các nhận xét trên chỉ giới hạn trong phạm vi năm mô hình của benchmark chính và bốn dataset đã khảo sát. Phần \ref{sec:error-analysis} sẽ bóc tách EER cao trên ASV5 thành các thành phần codec và attack family để chỉ ra điều gì đang làm các mô hình thất bại.
+
+\section{Phân tích EER theo từng dataset} \label{sec:dataset-analysis}
+
+\textbf{ASVspoof 2019 LA (71,237 utterance -- 7,355 bonafide / 63,882 spoof).} Đây là benchmark sạch nhất trong bốn dataset. Bốn mô hình đạt EER dưới 7\% (XLS-R + Nes2Net 0.45, XLS-R + AASIST 1.17, AASIST 4.59, AASIST-L 6.74), trong khi LFCC+LCNN ở mức 19.64. LFCC+LCNN phản ánh baseline được huấn luyện lại trong project với recipe đơn giản; con số này không nên được xem là hiệu năng tốt nhất có thể của toàn bộ họ LFCC+LCNN trong literature.
+
+\textbf{ASVspoof 2021 DF (458,868 utterance -- 16,977 bonafide / 441,891 spoof).} Dataset này tái sử dụng nguồn audio của ASVspoof 2019 nhưng được re-encode qua nhiều cấu hình codec lossy. Các mô hình không dùng XLS-R làm front-end có xu hướng tăng EER khi chuyển từ ASV19 LA sang ASV21 DF: AASIST từ 4.59 lên 17.70 (+13.1 pp), AASIST-L từ 6.74 lên 19.13 (+12.4 pp), và LFCC+LCNN từ 19.64 lên 33.81 (+14.2 pp). Hai mô hình XLS-R tăng nhẹ hơn: XLS-R + Nes2Net từ 0.45 lên 2.93 (+2.5 pp) và XLS-R + AASIST từ 1.17 lên 3.72 (+2.55 pp). Quan sát này gợi ý rằng codec lossy có ảnh hưởng đáng kể tới các mô hình hand-crafted hoặc end-to-end nhỏ, trong khi SSL front-end mạnh hơn có thể giảm gap trên benchmark codec này.
+
+\textbf{ASVspoof 5 -- Track 1 eval (680,774 utterance -- 138,688 bonafide / 542,086 spoof).} ASVspoof 5 có thiết kế rộng hơn các benchmark trước: toàn database có 32 attack algorithms, còn Track 1 eval dùng trong project có 16 attacks và điều kiện codec/encoding đa dạng. Trên eval split, tất cả mô hình đều có EER cao hơn rõ rệt so với ASV19 LA. Nhóm không dùng SSL front-end nằm trong khoảng 35.75--42.31\% EER. Hai mô hình XLS-R đạt EER thấp hơn (XLS-R + AASIST 19.60\%, XLS-R + Nes2Net 21.58\%), nhưng mức lỗi này vẫn cho thấy ASV5 là dạng kiểm tra khó. Sự thay đổi thứ tự so với ASV19 LA cho thấy hiệu năng trên benchmark sạch không dự đoán trực tiếp được hành vi trên modern attack benchmark.
+
+\textbf{In-the-Wild (31,779 utterance -- 19,963 bonafide / 11,816 spoof).} Đây là tập kiểm tra khả năng tổng quát hoá liên miền: không có mô hình nào trong báo cáo được huấn luyện trên dữ liệu mạng xã hội. Tất cả các mô hình đều cho EER cao hơn so với ASV19 LA: LFCC+LCNN tăng mạnh nhất (19.64 lên 70.23), trong khi XLS-R + Nes2Net giữ EER ở mức 5.57 và XLS-R + AASIST ở mức 10.91. Khoảng cách này gợi ý rằng các mô hình không dùng SSL front-end có thể đang học các đặc trưng phụ thuộc nhiều vào điều kiện huấn luyện; tuy nhiên cũng cần lưu ý In-the-Wild có ground truth đến từ xác minh thủ công và có thể chứa noise label, do đó EER cao có thể phản ánh một phần vấn đề chất lượng nhãn.
+
+\section{Phân tích lỗi trên ASVspoof 5} \label{sec:error-analysis}
+
+Đây là phần phân tích lỗi sâu chính của báo cáo. Phần này sử dụng kết quả trên ASVspoof 5 Track 1 eval split với 680,774 utterance. Các artifact thô được lưu trong \codepath{results/error_analysis/asvspoof5/}, gồm EER theo attack, attack tag, codec, speaker, phân phối score, score correlation và failure overlap. Một số artifact thô vẫn chứa checkpoint AASIST3 đã chạy trước khi bị loại; phần diễn giải dưới đây chỉ dùng năm mô hình trong benchmark chính. Các EER theo attack/codec bên dưới được tính theo chế độ \codepath{spoof_group_vs_all_bonafide}: từng nhóm spoof được so với toàn bộ bonafide của eval split, không phải EER nội bộ chỉ trong nhóm đó. Lựa chọn này giúp các giá trị EER theo nhóm so sánh được trên cùng một thước đo. Do báo cáo chỉ dùng CM score ở utterance-level, phần này chưa phân tích Track 2 SASV và chưa tính min t-DCF; các thước đo này được dành cho Thực tập 2.
+
+\subsection{Phân phối điểm số và EER tổng quát}
+
+Bảng metric cho thấy các mô hình không dùng SSL front-end có EER cao: LFCC+LCNN 42.31\%, AASIST-L 37.29\% và AASIST 35.75\%. Hai mô hình dùng XLS-R giảm EER xuống 19.60\% (XLS-R + AASIST) và 21.58\% (XLS-R + Nes2Net). Như vậy, SSL front-end có xu hướng giúp tách bonafide/spoof tốt hơn trên ASV5 eval khi dùng representation đủ mạnh và back-end phù hợp, nhưng mức EER vẫn cao hơn nhiều so với ASV19 LA.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/error_analysis/asvspoof5/score_distributions.png}
+    \caption{Phân phối score của các mô hình trên ASVspoof 5 Track 1 eval. Đường AASIST3 vẫn xuất hiện trên hình do là artifact thô đã chạy trước, nhưng không được dùng trong diễn giải vì checkpoint Hugging Face công khai không trùng weights paper (xem Phần \ref{sec:experiment-setup}).}
+    \label{fig:asv5-score-distributions}
+\end{figure}
+
+\subsection{Lỗi theo nhóm attack}
+
+Khi gộp theo \codepath{attack_tag} (AC1/AC2/AC3), EER của từng mô hình tương đối ổn định giữa ba nhóm. Ví dụ, AASIST dao động quanh 35.29--36.05\%, LFCC+LCNN quanh 42.05--42.83\%, XLS-R + AASIST quanh 19.55--19.72\% và XLS-R + Nes2Net quanh 21.56--21.61\%. Điều này cho thấy độ khó không chỉ nằm ở một attack family lớn, mà phân bố trên nhiều nhóm attack. Khi đi xuống từng attack cụ thể, một số attack gây lỗi nổi bật: LFCC+LCNN cao nhất ở A30 (63.03\%), A18 (57.02\%) và A27 (53.90\%); AASIST/AASIST-L gặp nhiều lỗi ở các attack như A21, A17 và A26; các mô hình XLS-R cũng còn khó với A28 và A32. Do đó, phân tích theo attack cụ thể hữu ích hơn phân tích theo \codepath{attack_tag} tổng quát.
+
+\subsection{Lỗi theo codec} \label{subsec:asv5-codec-errors}
+
+Theo mô tả dữ liệu ASVspoof 5, điều kiện C00 là không mã hoá/nén và được ghi là \texttt{nocodec} trong artifact phân tích của báo cáo. Các điều kiện C01--C07 giữ băng thông 16 kHz, trong đó C04 dùng Encodec và C07 dùng chuỗi nén kép MP3+Encodec; các điều kiện C08--C11 là narrow-band 8 kHz, gồm Opus, AMR, Speex và một điều kiện varied mô phỏng các pipeline gọi điện/PSTN \cite{asvspoof5_design}. Bảng \ref{tab:asv5-codec-map} tóm tắt các codec chính để diễn giải kết quả theo mã metadata.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{p{1.8cm}|p{3.0cm}|p{3.0cm}|p{7.6cm}}
+        \textbf{Mã} & \textbf{Codec / xử lý} & \textbf{Băng thông / bitrate} & \textbf{Vai trò trong phân tích}
+        \\ \hline
+        C00 / \texttt{nocodec} & Không encoding/compression & 16 kHz, không bitrate & Điều kiện tham chiếu; EER thấp của nhóm XLS-R trên subset này cho thấy bản thân attack không phải nguồn lỗi duy nhất.
+        \\ \hline
+        C04 & Encodec & 16 kHz, 1.5--24.0 kbit/s & Neural audio codec; là một trong hai điều kiện làm EER của nhóm XLS-R tăng mạnh nhất.
+        \\ \hline
+        C07 & MP3 + Encodec & 16 kHz, varied & Chuỗi nén kép gồm codec truyền thống và neural codec; là điều kiện khó nhất hoặc gần khó nhất với nhóm XLS-R.
+        \\ \hline
+        C05 & MP3 & 16 kHz, 45--256 kbit/s & Codec truyền thống; tương đối dễ hơn C04/C07 với nhóm XLS-R nhưng vẫn khó với LFCC+LCNN.
+        \\ \hline
+        C06 & M4A & 16 kHz, 16--128 kbit/s & Codec truyền thống; dùng làm điểm tương phản vì EER của nhóm XLS-R thấp hơn rõ so với C04/C07.
+        \\ \hline
+        C11 & Varied calling pipelines & 8 kHz, varied & Narrow-band/PSTN-like condition; không phải codec đơn lẻ, mà mô phỏng biến dạng qua pipeline gọi điện.
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Các điều kiện codec/encoding ASVspoof 5 quan trọng cho diễn giải lỗi trong báo cáo. ASVspoof 5 còn có C01 Opus 16 kHz, C02 AMR 16 kHz, C03 Speex 16 kHz, C08 Opus 8 kHz, C09 AMR 8 kHz và C10 Speex 8 kHz \cite{asvspoof5_design}.}
+    \label{tab:asv5-codec-map}
+\end{table}
+
+Codec là phát hiện nổi bật nhất trong error analysis ASV5, đặc biệt với nhóm XLS-R. Với hai mô hình XLS-R, subset \texttt{nocodec} có EER rất thấp so với EER tổng: XLS-R + Nes2Net đạt 2.71\% và XLS-R + AASIST đạt 3.78\%. Một số codec khác cũng tương đối thấp, như C05 (4.11\% / 4.81\%), C11 (5.82\% / 8.01\%) và C06 (8.20\% / 7.77\%). Ngược lại, C07 và C04 làm EER tăng rất mạnh: XLS-R + Nes2Net đạt 42.32\% ở C07 và 41.17\% ở C04; XLS-R + AASIST đạt 36.87\% ở C07 và 35.79\% ở C04. Điều này cho thấy EER cao của nhóm XLS-R trên ASV5 chủ yếu phản ánh codec robustness gap, không chỉ modern attack robustness nói chung.
+
+LFCC+LCNN cũng có EER rất cao ở C05 (51.55\%), C07 (50.96\%) và C02 (48.01\%); ngay cả subset \texttt{nocodec} cũng ở mức 30.62\%, tức không có vùng điều kiện dễ tương tự nhóm XLS-R. Sự tương phản này cho thấy LFCC+LCNN bị giới hạn bởi feature design và domain mismatch rộng hơn, không chỉ bởi một vài codec khó. Kết quả theo codec là một tín hiệu để đưa codec-aware training vào nhóm hướng ứng viên ở Chương \ref{chap:conclusion}, nhưng cần được kiểm chứng trên bản đồ dữ liệu rộng hơn. Phần \ref{subsec:asv5-confident-errors} bổ sung kiểm tra định tính trên cả false positive theo attack ID và false negative theo C04/C07 để tách security gap khỏi usability/calibration gap.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/error_analysis/asvspoof5/grouped_eer_codec.png}
+    \caption{EER theo codec trên ASVspoof 5 Track 1 eval. Hình hiển thị cả AASIST3 do là artifact thô đã chạy trước, nhưng không được dùng trong diễn giải vì checkpoint Hugging Face công khai không trùng weights paper (xem Phần \ref{sec:experiment-setup}); câu chuyện codec gap C04/C07 vẫn được rút ra từ năm mô hình trong benchmark chính.}
+    \label{fig:asv5-codec-eer}
+\end{figure}
+
+\subsection{Confident errors} \label{subsec:asv5-confident-errors}
+
+Để kiểm tra định tính các lỗi tự tin cao, báo cáo trực quan hóa một số audio bằng waveform, LTAS, STFT spectrogram, log-mel spectrogram, LFCC-style features và các descriptor phổ. Phần này tách hai loại lỗi có ý nghĩa khác nhau: false positive trên spoof attack là rủi ro security vì mẫu giả bị chấp nhận là bonafide, còn false negative trên bonafide qua codec khó là usability/calibration gap. Các mẫu dưới đây đều là minh hoạ định tính; kết luận định lượng vẫn dựa trên grouped EER và FP rate theo attack.
+
+Trên nhóm false positive, hai attack ID nổi bật từ kết quả phân tích lỗi là A28 và A17. A28 là attack có FP rate cao nhất cho cả hai mô hình XLS-R: \codepath{XLS-R+AASIST} 0.17\% và \codepath{XLS-R+Nes2Net} 3.01\%. A17 là attack có FP rate cao nhất cho AASIST (11.96\%), đứng thứ hai cho AASIST-L (8.98\%) và cũng nằm trong top-2 của hai mô hình XLS-R. Vì vậy, hai mẫu \codepath{nocodec} được chọn để loại bỏ nhiễu codec và tập trung vào tương tác giữa attack quality và representation của mô hình.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/viz/asvspoof5/audio_panel_E_0004782150.png}
+    \caption{Audio panel của mẫu \texttt{E\_0004782150}: spoof A28 \texttt{nocodec} bị \texttt{XLS-R+Nes2Net} phân loại nhầm thành bonafide với score khoảng 0.99999.}
+    \label{fig:asv5-audio-panel-a28}
+\end{figure}
+
+Ở mẫu A28 này, LTAS của hard error và bonafide reference khá gần nhau ở dải 0--7 kHz; STFT/mel vẫn cho thấy harmonic structure và formant trajectory tương đối tự nhiên. Tuy nhiên, hard error có high-frequency roll-off rõ ở khoảng 7.5--8 kHz, với mức năng lượng thấp hơn bonafide reference khoảng 35--40 dB. Đây là một dấu hiệu spoof tiềm năng nhưng nằm trong band hẹp, và \codepath{XLS-R+Nes2Net} vẫn gán score bonafide gần 1 trong điều kiện \codepath{nocodec}. Quan sát này gợi ý A28 có thể tiến gần vùng representation bonafide ở các dấu hiệu chính mà mô hình khai thác, dù vẫn còn dấu hiệu phổ có thể nhận ra bằng mắt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/viz/asvspoof5/audio_panel_E_0002841318.png}
+    \caption{Audio panel của mẫu \texttt{E\_0002841318}: spoof A17 \texttt{nocodec} bị AASIST phân loại nhầm thành bonafide với score khoảng 0.999998.}
+    \label{fig:asv5-audio-panel-a17}
+\end{figure}
+
+Mẫu A17 cho thấy kết quả ngược lại: dấu hiệu phổ nhìn thấy rõ hơn nhưng AASIST vẫn dự đoán bonafide rất tự tin. LTAS của hard error cao hơn bonafide reference ở phần lớn dải mid-high, đặc biệt khoảng 1--6 kHz, cho thấy spectral tilt nông hơn natural speech; STFT/mel có các dải năng lượng dọc khá đều, gợi ý artifact synthesis hoặc vocoder. Tuy nhiên các dấu hiệu này không được AASIST khai thác đủ ở ngưỡng quyết định hiện tại. Cặp A28/A17 vì vậy minh hoạ hai dạng lỗi khác nhau: một attack ít để lại dấu hiệu phổ rõ cho SSL model, và một attack có dấu hiệu phổ nhưng raw-waveform model không nhận ra.
+
+False negative trên C04/C07 vẫn quan trọng nhưng mang ý nghĩa khác: đây là mẫu thị bị gán là spoof, nên phản ánh usability/calibration gap hơn là security gap. Hai mẫu tiêu biểu là \codepath{E_0002108564} (bonafide, C04) và \codepath{E_0001333311} (bonafide, C07). Cả hai đều là false negative của \codepath{XLS-R+Nes2Net}: score bonafide rất thấp, lần lượt khoảng \(3.0\times 10^{-7}\) và \(1.3\times 10^{-5}\), tương ứng với confidence sai gần 1. Trong các panel trực quan, đường LTAS của hard error và bonafide reference cùng codec khá gần nhau; STFT/mel vẫn thể hiện harmonic structure và formant tương đối tự nhiên; không có dấu hiệu spoof rõ ràng bằng mắt ở phổ vĩ mô. Quan sát này củng cố nhận định rằng lỗi C04/C07 nhiều khả năng liên quan tới dấu vết codec của Encodec hoặc MP3+Encodec làm lệch representation hoặc calibration của mô hình, dùng để hỗ trợ F1/F2 chứ không thay thế grouped EER.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/viz/asvspoof5/audio_panel_E_0002108564.png}
+    \caption{Audio panel của mẫu \texttt{E\_0002108564}: bonafide C04 bị \texttt{XLS-R+Nes2Net} phân loại nhầm thành spoof với score bonafide khoảng \(3.0\times 10^{-7}\).}
+    \label{fig:asv5-audio-panel-c04}
+\end{figure}
+
+Ở mẫu C04 này, waveform và spectrogram cho thấy speech liên tục với harmonic structure rõ. Đường LTAS của hard error và bonafide reference cùng codec nhìn chung gần nhau, nhưng hard error có mid-band excess nhỏ và nhất quán khoảng 3--6 kHz. Không có dấu hiệu spoof rõ kiểu attack, nhưng model vẫn gán score bonafide gần 0. Điều này gợi ý rằng Encodec có thể tạo footprint phổ làm representation của bonafide lệch khỏi vùng mà \codepath{XLS-R+Nes2Net} xem là bonafide.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/viz/asvspoof5/audio_panel_E_0001333311.png}
+    \caption{Audio panel của mẫu \texttt{E\_0001333311}: bonafide C07 bị \texttt{XLS-R+Nes2Net} phân loại nhầm thành spoof với score bonafide khoảng \(1.3\times 10^{-5}\).}
+    \label{fig:asv5-audio-panel-c07}
+\end{figure}
+
+Mẫu C07 cho thấy dạng lỗi tương tự nhưng dưới chuỗi nén kép MP3+Encodec. LTAS của hard error và bonafide reference cùng codec gần như trùng nhau, cùng có roll-off ở vùng tần số cao; STFT và mel vẫn giữ cấu trúc harmonic/formant tự nhiên. Việc model vẫn rất tự tin gán mẫu thật là spoof cho thấy vấn đề không nằm ở attack family, mà nhiều khả năng ở dấu vết codec của C07 và calibration/representation của mô hình khi gặp codec này.
+
+\subsection{Failure overlap và score correlation giữa các mô hình}
+
+Ma trận overlap cho thấy AASIST và AASIST-L có overlap lỗi cao nhất (0.62), phù hợp vì hai mô hình cùng họ kiến trúc. Hai mô hình XLS-R có overlap 0.31, thấp hơn cặp AASIST/AASIST-L, cho thấy back-end khác nhau vẫn tạo ra một phần lỗi riêng. Score correlation củng cố nhận xét này: AASIST và AASIST-L tương quan cao (0.84), hai mô hình XLS-R tương quan vừa phải (0.49), trong khi một số cặp khác họ thấp hơn, ví dụ AASIST với LFCC+LCNN (-0.08) và LFCC+LCNN với XLS-R+AASIST (0.13). Hình \ref{fig:asv5-score-correlation} hỗ trợ trực quan cho hướng score-level fusion. Tuy nhiên, fusion cần được kiểm chứng bằng thí nghiệm riêng vì overlap/correlation chỉ là tín hiệu gián tiếp.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/error_analysis/asvspoof5/score_correlation.png}
+    \caption{Tương quan score giữa các mô hình trên ASVspoof 5 Track 1 eval. Hình hiển thị cả AASIST3 do là artifact thô đã chạy trước, nhưng các con số liên quan tới AASIST3 không được dùng trong diễn giải vì checkpoint Hugging Face công khai không trùng weights paper (xem Phần \ref{sec:experiment-setup}).}
+    \label{fig:asv5-score-correlation}
+\end{figure}
+
+Tóm lại, ASVspoof 5 eval xác nhận ba điểm chính: (i) tất cả mô hình đều có generalization gap lớn so với ASV19 LA; (ii) với nhóm XLS-R, EER cao trên ASV5 chủ yếu đến từ một số codec khó như C04/C07, nhưng ở mức attack ID vẫn tồn tại confident FP đáng chú ý trên A28; (iii) failure overlap và score correlation không hoàn toàn trùng nhau giữa các họ mô hình, tạo động lực cho các hướng tiếp theo về codec-aware training, attack-aware hard mining và fusion/ensemble có kiểm soát.
+
+\section{Nhận xét liên dataset}
+
+Bảng \ref{tab:generalization-gap} trình bày \textit{generalization gap}: chênh lệch EER giữa từng dataset khó hơn và benchmark cơ sở ASVspoof 2019 LA, như một cách đo định lượng mức độ tổng quát hoá của từng mô hình.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l|c|c|c}
+        \textbf{Mô hình} & \textbf{ASV21 DF - ASV19} & \textbf{ASV5 - ASV19} & \textbf{ITW - ASV19}
+        \\ \hline
+        LFCC + LCNN & +14.17 & +22.67 & +50.59
+        \\ \hline
+        AASIST & +13.11 & +31.15 & +37.19
+        \\ \hline
+        AASIST-L & +12.39 & +30.55 & +38.54
+        \\ \hline
+        XLS-R + AASIST & +2.55 & +18.43 & +9.74
+        \\ \hline
+        XLS-R + Nes2Net & +2.48 & +21.13 & +5.12
+    \end{tabular}
+    \caption{Generalization gap (delta EER, điểm phần trăm) so với ASVspoof 2019 LA. Số dương nghĩa là EER tăng khi chuyển sang dataset khó hơn.}
+    \label{tab:generalization-gap}
+\end{table}
+
+Một số quan sát:
+\begin{itemize}
+    \item \textbf{ASVspoof 5 eval tạo gap lớn cho toàn bộ mô hình}, kể cả nhóm dùng SSL front-end. XLS-R + AASIST tăng +18.43 pp và XLS-R + Nes2Net tăng +21.13 pp so với ASV19 LA, cho thấy ASV5 khó hơn đáng kể so với benchmark sạch.
+    \item \textbf{In-the-Wild vẫn là domain shift mạnh nhất với LFCC+LCNN} (+50.59 pp), trong khi XLS-R + Nes2Net có gap nhỏ nhất trên tập này (+5.12 pp). Điều này cho thấy SSL representation có lợi cho in-the-wild generalization hơn so với hand-crafted features trong thí nghiệm hiện tại.
+    \item \textbf{Generalization gap cần được đọc cùng EER tuyệt đối.} LFCC+LCNN có gap ASV5 (+22.67 pp) nhỏ hơn AASIST (+31.15 pp), nhưng EER tuyệt đối của LFCC+LCNN vẫn cao hơn (42.31\% so với 35.75\%). Gap nhỏ hơn trong trường hợp baseline ASV19 đã cao không nhất thiết nghĩa là robust hơn.
+    \item \textbf{AASIST/AASIST-L có gap lớn trên cả ASV5 và In-the-Wild}, phù hợp với giả thuyết rằng raw waveform model nhỏ có thể học artifact gắn với ASV19-style training distribution.
+    \item \textbf{XLS-R + AASIST và XLS-R + Nes2Net có hành vi khác nhau theo dataset}: XLS-R + AASIST thấp hơn trên ASV5 eval, còn XLS-R + Nes2Net thấp hơn trên ASV21 DF và In-the-Wild. Điều này gợi ý rằng back-end vẫn ảnh hưởng đáng kể, không chỉ SSL front-end.
+    \item \textbf{ASV21 DF và ASV5 đều liên quan đến codec nhưng không gây cùng mức degradation.} Hai mô hình XLS-R chỉ tăng khoảng +2.5 pp trên ASV21 DF (XLS-R + Nes2Net +2.48 pp, XLS-R + AASIST +2.55 pp) nhưng tăng mạnh hơn nhiều trên ASV5 (+21.13 pp và +18.43 pp). Một giả thuyết hợp lý là các codec/encoding condition khó trong ASV5, đặc biệt C04/C07, khác đáng kể so với các codec truyền thống trong ASV21 DF hoặc ít xuất hiện trong pre-training/fine-tuning của mô hình. Đây là câu hỏi mở cần khảo sát chi tiết theo codec configuration ở Thực tập 2.
+\end{itemize}
+
+Các nhận xét trên giới hạn trong phạm vi năm mô hình trong benchmark chính và bốn dataset được khảo sát, và phụ thuộc vào việc các checkpoint pretrained được sử dụng đều không fine-tune.
+
+\section{Phát hiện chính và giới hạn}
+
+Tổng hợp các phân tích từ Phần \ref{sec:dataset-analysis} đến Phần \ref{sec:error-analysis}, báo cáo rút ra năm phát hiện chính. Mỗi phát hiện được nêu cùng phần phân tích sinh ra nó và liên hệ với hướng đề xuất ở Chương \ref{chap:conclusion}.
+
+\begin{itemize}
+    \item \textbf{F1 -- Codec dominance trên ASV5.} EER cao của hai mô hình XLS-R trên ASV5 chủ yếu đến từ một số codec khó (đặc biệt C04 và C07, EER 35--42\%), trong khi subset \texttt{nocodec} có EER chỉ 2.71\% (XLS-R + Nes2Net) và 3.78\% (XLS-R + AASIST). Vấn đề nằm ở \textit{codec robustness}, không ở tổng thể attack family. Hướng liên quan ở Chương \ref{chap:conclusion}: codec-aware augmentation/fine-tuning.
+    \item \textbf{F2 -- Dịch chuyển phân phối codec giữa ASV21 DF và ASV5.} Hai mô hình XLS-R có generalization gap chỉ khoảng +2.5 pp trên ASV21 DF nhưng tăng lên +18.43 đến +21.13 pp trên ASV5. Điều này gợi ý codec/encoding condition khó trong ASV5 không trùng phân bố với codec truyền thống của ASV21 DF: ASV21 DF không đủ để đo codec robustness thực tế.
+    \item \textbf{F3 -- Attack tag thô không giải thích hết lỗi, nhưng attack ID vẫn quan trọng.} EER theo attack tag (AC1/\allowbreak AC2/\allowbreak AC3) gần đồng nhất ở mọi mô hình (AASIST 35.29--36.05\%, LFCC+LCNN 42.05--42.83\%, XLS-R + AASIST 19.55--19.72\%, XLS-R + Nes2Net 21.56--21.61\%), nên bottleneck tổng thể của nhóm XLS-R trên ASV5 vẫn nằm nhiều ở codec/encoding hơn là tag attack thô. Tuy nhiên, ở mức attack ID, confident FP tập trung rõ vào A28 cho hai mô hình XLS-R và A17/A26 cho họ AASIST; A17 còn nằm top-2 FP của cả hai mô hình XLS-R. Điều này tạo động lực cho attack-aware hard mining bên cạnh codec-aware training.
+    \item \textbf{F4 -- Failure overlap và score correlation gợi ý cơ hội fusion.} Cặp AASIST/AASIST-L overlap 0.62 và correlation 0.84 (cùng họ), trong khi một số cặp khác họ thấp hơn (AASIST với LFCC+LCNN -0.08, LFCC+LCNN với XLS-R+AASIST 0.13). Hai mô hình XLS-R có correlation 0.49, vẫn còn lỗi riêng dù cùng front-end family. Đây là tín hiệu gián tiếp cho score-level fusion.
+    \item \textbf{F5 -- SSL front-end là điều kiện cần nhưng không đủ.} Hai mô hình cùng dùng XLS-R 300M front-end vẫn chênh nhau đáng kể tuỳ dataset: XLS-R + AASIST tốt hơn trên ASV5, còn XLS-R + Nes2Net tốt hơn trên ITW và ASV21 DF. Vì vậy robustness không chỉ đến từ SSL representation, mà còn phụ thuộc back-end, fine-tuning recipe, checkpoint selection và calibration.
+\end{itemize}
+
+\textbf{Giới hạn của chương 3.} Để giúp đánh giá phạm vi áp dụng các phát hiện trên, cần lưu ý các giới hạn sau:
+\begin{itemize}
+    \item \textbf{LFCC+LCNN là project-specific baseline} được huấn luyện lại từ đầu khoảng 10 epoch và không đại diện cho cấu hình tốt nhất được công bố; các phát biểu liên quan tới LFCC+LCNN trong báo cáo cần được hiểu trong phạm vi này.
+    \item \textbf{AASIST3 không nằm trong benchmark chính} dù đã được chạy thử, vì checkpoint Hugging Face public (\codepath{MTUCI/AASIST3}, hiện redirect tới \codepath{lab260/AASIST3}) đã deprecated và model card ghi rõ weights public không phải weights dùng cho kết quả paper \cite{aasist3_hf}. Do đó báo cáo không kết luận AASIST3 kém hơn AASIST hay kém hơn các mô hình khác; kết quả chạy thử chỉ được giữ làm artifact traceability.
+    \item \textbf{Toàn bộ checkpoint khác cũng ở chế độ pretrained}, không fine-tune; kết quả phản ánh khả năng tổng quát hoá out-of-the-box, chưa khảo sát hiệu năng sau fine-tune.
+    \item \textbf{EER theo nhóm trong Phần \ref{sec:error-analysis} dùng chế độ} \codepath{spoof_group_vs_all_bonafide} \textbf{thay vì EER nội bộ}; lựa chọn này cho phép so sánh trên cùng thước đo nhưng số tuyệt đối không trực tiếp so với các báo cáo dùng cấu hình EER khác.
+    \item \textbf{In-the-Wild có khả năng chứa label noise} do ground truth đến từ xác minh thủ công; EER cao của các mô hình không dùng SSL front-end có thể bị phóng đại một phần do nhãn nhiễu.
+    \item \textbf{Báo cáo chỉ dùng CM score ở utterance-level}, chưa tính min t-DCF hay a-DCF (SASV); chưa phân tích sâu calibration. Hiện mới có ECE ở mức artifact phụ trợ trong \codepath{all_metrics.csv}, chưa có Brier/Cllr/actual DCF. Những thước đo bổ sung này được dành cho Thực tập 2.
+\end{itemize}
+
+Các phát hiện và giới hạn ở Phần \ref{sec:error-analysis} sẽ trực tiếp định hình các hướng đề xuất ở Chương \ref{chap:conclusion}: codec-aware training (F1, F2), attack-aware hard mining (F3), score-level fusion có kiểm soát (F4) và ablation tách đóng góp front-end/back-end/checkpoint recipe (F5).
+
+\section{Tóm tắt chương}
+
+Chương 3 chuyển từ literature sang thực nghiệm với ba đóng góp đã nêu ở đầu chương: pipeline đánh giá thống nhất, cross-dataset benchmark năm mô hình $\times$ bốn dataset, và phân tích lỗi trên ASVspoof 5. Phần \ref{sec:experiment-setup} mô tả thiết lập trên Kaggle T4, sinh notebook eval từ template chung và lưu kết quả theo định dạng \codepath{results.pkl} thống nhất với khoá \codepath{__metadata__} cho các pkl mới; phân biệt rõ bốn checkpoint pretrained đủ điều kiện so sánh, LFCC+LCNN project-specific baseline được huấn luyện lại khoảng 10 epoch, và checkpoint AASIST3 public bị loại khỏi phân tích chính. Phần 3.2 trình bày bảng EER tổng hợp (Bảng \ref{tab:eer-results}) cùng bốn quan sát: dải EER trải rộng giữa các mô hình, \textit{leaderboard inversion} giữa các dataset, khoảng cách giữa nhóm XLS-R 300M và phần còn lại nới rộng theo độ khó, và modern-attack robustness vẫn chưa được giải quyết. Phần \ref{sec:dataset-analysis} phân tích EER theo từng dataset, làm rõ vai trò của ASVspoof 2019 LA (clean), ASVspoof 2021 DF (codec stress), ASVspoof 5 (modern attacks) và In-the-Wild (domain shift), kèm các lưu ý cho từng trường hợp như LFCC+LCNN project-baseline, label noise của ITW và loại checkpoint công khai của AASIST3. Phần \ref{sec:error-analysis}, phần phân tích lỗi sâu chính của báo cáo, bóc tách EER cao trên ASV5 thành các thành phần: phân phối điểm số, EER theo attack ID và attack tag, EER theo codec, confident errors ở mức qualitative, và failure overlap + score correlation; phát hiện nổi bật là EER cao của nhóm XLS-R chủ yếu đến từ C04/C07 (\codepath{nocodec} chỉ 2.71--3.78\%), trong khi attack tag AC1/AC2/AC3 gần đồng nhất ở các mô hình chính nhưng attack ID cụ thể vẫn tạo confident FP rõ trên A28/A17. Kiểm tra định tính trên audio hard-error cho thấy A28 \codepath{nocodec} có thể qua \codepath{XLS-R+Nes2Net} dù không để lại dấu vết phổ vĩ mô rõ, A17 \codepath{nocodec} có dấu hiệu phổ thấy được nhưng AASIST vẫn dự đoán bonafide, còn hai mẫu bonafide C04/C07 bị \codepath{XLS-R+Nes2Net} gán bonafide score gần 0 củng cố giả thuyết dấu vết codec làm lệch representation/calibration của mô hình. Phần 3.5 lượng hoá generalization gap so với ASVspoof 2019 LA (Bảng \ref{tab:generalization-gap}) và làm nổi bật rằng ASV21 DF không đại diện cho codec robustness thực tế: hai mô hình XLS-R chỉ tăng khoảng +2.5 pp trên ASV21 DF nhưng tăng +18.43 đến +21.13 pp trên ASV5. Phần 3.6 tổng hợp năm phát hiện chính (F1 codec dominance, F2 dịch chuyển phân phối codec, F3 attack tag thô không giải thích hết lỗi nhưng attack ID vẫn quan trọng, F4 fusion signal qua failure overlap/correlation, F5 front-end/back-end/checkpoint recipe đều quan trọng) và sáu giới hạn (LFCC project-specific, checkpoint công khai của AASIST3 bị loại khỏi phân tích chính, pretrained-only, EER mode theo nhóm, label noise ITW, chưa có min t-DCF/Brier/Cllr/actual DCF), đồng thời ánh xạ trực tiếp các phát hiện tới các hướng đề xuất sẽ được trình bày ở Chương \ref{chap:conclusion}: codec-aware training, attack-aware hard mining, score-level fusion có kiểm soát, và ablation tách đóng góp front-end/back-end/checkpoint recipe.
