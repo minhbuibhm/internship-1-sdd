@@ -3,6 +3,10 @@
 Evaluation results and model checkpoints from the anti-spoofing model comparison study.
 All scores are produced by models trained/evaluated on Kaggle (GPU: P100/T4).
 
+Note: the raw `results.pkl` files include `AASIST3` as a reproducibility/checkpoint
+artifact. The main report benchmark uses five models and excludes AASIST3 because the
+public checkpoint is deprecated and does not match the paper weights.
+
 ---
 
 ## Directory Structure
@@ -12,7 +16,7 @@ results/
 ├── asvspoof19/
 │   └── results.pkl                           # eval scores for 6 models on ASVspoof 2019 LA
 ├── asvspoof21/
-│   └── results.pkl                           # eval scores for 5 models on ASVspoof 2021 DF (XLS-R+AASIST pending)
+│   └── results.pkl                           # eval scores for 6 models on ASVspoof 2021 DF
 ├── asvspoof5/
 │   └── results.pkl                           # eval scores for 6 models on ASVspoof 5 Track 1 eval
 ├── in_the_wild/
@@ -38,9 +42,10 @@ Each `results.pkl` is a Python `dict` with the following structure:
 
 ```python
 {
+    "__metadata__": { ... },      # optional; present in newer result files
     "<model_name>": {
         "eer":    float,          # Equal Error Rate (%), lower is better
-        "scores": np.ndarray,     # shape (N,), float64 — model output probabilities
+        "scores": np.ndarray,     # shape (N,), float64 — bonafide scores
         "labels": np.ndarray,     # shape (N,), int64  — 1=bonafide, 0=spoof
     },
     ...
@@ -86,7 +91,7 @@ Evaluation on **ASVspoof 2019 LA** eval set.
 Evaluation on **ASVspoof 2021 DF** eval set.
 - Total records: **458,868 utterances**
 - Breakdown: 16,977 bonafide + 441,891 spoof
-- 5 models evaluated, 1 pending
+- 6 models evaluated
 
 | Key | Model | EER (%) |
 |-----|-------|---------|
@@ -94,11 +99,11 @@ Evaluation on **ASVspoof 2021 DF** eval set.
 | `AASIST-L` | Lightweight AASIST | 19.13 |
 | `AASIST3` | Wav2Vec2 + KAN + AASIST | 29.18 |
 | `LFCC+LCNN` | Hand-crafted features + CNN | 33.81 |
-| `XLS-R+AASIST` | XLS-R 300M + AASIST back-end | pending |
+| `XLS-R+AASIST` | XLS-R 300M + AASIST back-end | 3.72 |
 | `XLS-R+Nes2Net` | XLS-R 300M + Nes2Net-X back-end | 2.93 |
 
 > The large EER increase from 2019 → 2021 is expected: ASVspoof 2021 DF applies
-> lossy codec compression which destroys the spectral artifacts that both models rely on.
+> lossy codec compression, which can obscure or alter spectral artifacts used by detectors.
 
 ---
 
@@ -118,7 +123,7 @@ Evaluation on **ASVspoof 5 (2024)** Track 1 eval set.
 | `XLS-R+AASIST` | XLS-R 300M + AASIST back-end | 19.60 |
 | `XLS-R+Nes2Net` | XLS-R 300M + Nes2Net-X back-end | 21.58 |
 
-> ASVspoof 5 Track 1 eval is the hardest modern-attack benchmark in this survey.
+> ASVspoof 5 Track 1 eval is the most difficult modern-attack benchmark in this survey.
 > All systems degrade relative to ASVspoof 2019 LA. The XLS-R based systems remain
 > lower than the non-SSL systems, but still reach roughly 20% EER.
 
@@ -145,7 +150,7 @@ In-the-Wild label IDs and should be regenerated before using label-dependent met
 | `XLS-R+AASIST` | XLS-R 300M + AASIST back-end | 10.91 |
 | `XLS-R+Nes2Net` | XLS-R 300M + Nes2Net-X back-end | 5.57 |
 
-> In-the-Wild is the primary cross-domain generalization probe: audio scraped from
+> In-the-Wild is the primary exploratory set for cross-domain generalization: audio scraped from
 > social media with unknown synthesis pipelines, real-world noise, and mixed codecs.
 > None of the models were trained on this distribution.
 
@@ -160,7 +165,7 @@ Weights from training LFCC+LCNN from scratch on ASVspoof 2019 LA train set.
 PyTorch state dict (~407 KB). Load with:
 ```python
 import torch
-model.load_state_dict(torch.load("results/model_weights/lfcc_lcnn/checkpoints/lfcc_lcnn.pth"))
+model.load_state_dict(torch.load("results/checkpoints/lfcc_lcnn/lfcc_lcnn.pth"))
 ```
 
 ### `checkpoints/lfcc_lcnn_train_summary.json`
@@ -174,7 +179,7 @@ Training history — 10 epochs, batch size 64:
 | 10 | 0.0047 | 99.88% |
 
 > High train accuracy does not reflect eval EER (19.64% on 2019 LA, 33.81% on 2021 DF)
-> — indicates overfitting to training codec conditions.
+> — this suggests overfitting to training codec conditions.
 
 ---
 
@@ -291,7 +296,7 @@ included in the current `results.pkl` survey format.
 In-the-Wild (Muller et al., 2022, "Does Audio Deepfake Detection Generalize?") is a
 real-world deepfake corpus scraped from public social media. It covers 58 celebrity and
 politician speakers with unknown synthesis pipelines, mixed codecs, and real-world noise
-conditions. It is used as a cross-domain generalization probe: no model in this survey
+conditions. It is used as an exploratory set for cross-domain generalization: no model in this survey
 was trained on it.
 
 - **Total**: 31,779 utterances — 19,963 bonafide + 11,816 spoof
